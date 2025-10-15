@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>雪之下雪乃 | 角色介绍</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4A6FA5', // 雪乃蓝
+                        secondary: '#D8E1E9', // 柔和白
+                        accent: '#A8DADC', // 点缀蓝
+                        neutral: '#2C3E50', // 深灰
+                        light: '#F8F9FA', // 浅灰
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            }
+            .bg-blur {
+                backdrop-filter: blur(8px);
+            }
+            .transition-custom {
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .character-timeline-item {
+                @apply relative pl-8 pb-10 before:absolute before:top-2 before:left-0 before:w-4 before:h-4 before:rounded-full before:bg-primary before:z-10 before:border-4 before:border-white;
+            }
+            .character-timeline-item:not(:last-child):after {
+                @apply absolute top-6 left-2 w-0.5 h-full bg-primary/30 content-[''];
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-light font-sans text-neutral">
+<!-- 导航栏 -->
+<header id="navbar" class="fixed w-full z-50 transition-all duration-300">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center bg-white/80 backdrop-blur-md rounded-b-lg shadow-md">
+        <a href="index.html" class="flex items-center space-x-2">
+            <img src="images/000.jpg" alt="雪之下雪乃" class="w-10 h-10 rounded-full object-cover">
+            <span class="text-xl font-bold text-primary">雪之下雪乃的世界</span>
+        </a>
+
+        <!-- 桌面导航 -->
+        <nav class="hidden md:flex items-center space-x-8">
+            <a href="index.html" class="font-medium text-neutral hover:text-primary transition-custom">首页</a>
+            <a href="#" class="font-medium text-primary hover:text-primary/80 transition-custom">角色介绍</a>
+            <a href="gallery.html" class="font-medium text-neutral hover:text-primary transition-custom">图片集</a>
+            <a href="quotes.html" class="font-medium text-neutral hover:text-primary transition-custom">经典语录</a>
+            <a href="community.html" class="font-medium text-neutral hover:text-primary transition-custom">粉丝社区</a>
+        </nav>
+
+        <!-- 移动端菜单按钮 -->
+        <button id="menu-toggle" class="md:hidden text-neutral focus:outline-none">
+            <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+    </div>
+
+    <!-- 移动端导航菜单 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-md shadow-lg absolute w-full rounded-b-lg">
+        <div class="container mx-auto px-4 py-3 flex flex-col space-y-4">
+            <a href="index.html" class="font-medium text-neutral py-2 border-b border-gray-100 hover:text-primary transition-custom">首页</a>
+            <a href="#" class="font-medium text-primary py-2 border-b border-gray-100">角色介绍</a>
+            <a href="gallery.html" class="font-medium text-neutral py-2 border-b border-gray-100 hover:text-primary transition-custom">图片集</a>
+            <a href="quotes.html" class="font-medium text-neutral py-2 border-b border-gray-100 hover:text-primary transition-custom">经典语录</a>
+            <a href="community.html" class="font-medium text-neutral py-2 hover:text-primary transition-custom">粉丝社区</a>
+        </div>
+    </div>
+</header>
+
+<!-- 主内容区 -->
+<main>
+    <!-- 角色头部 -->
+    <section class="relative h-96 flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="images/横图1.jpg" alt="雪之下雪乃" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-black/40"></div>
+        </div>
+
+        <div class="container mx-auto px-4 z-10 text-center">
+            <h1 class="text-[clamp(2.5rem,5vw,4rem)] font-bold text-white text-shadow mb-4">
+                雪之下雪乃
+            </h1>
+            <p class="text-[clamp(1.2rem,3vw,1.5rem)] text-white text-shadow max-w-3xl mx-auto">
+                《我的青春恋爱物语果然有问题》<br>
+                女主角之一，完美主义者的孤独与成长
+            </p>
+        </div>
+    </section>
+
+    <!-- 角色基本信息 -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="md:col-span-2">
+                    <div class="bg-light rounded-xl p-8 shadow-lg">
+                        <h2 class="text-3xl font-bold text-primary mb-6">角色简介</h2>
+                        <p class="text-lg leading-relaxed mb-4">
+                            雪之下雪乃是日本轻小说《我的青春恋爱物语果然有问题》及其衍生作品中的女主角之一。她是总武高中二年级生，成绩优异，运动万能，容姿端丽，是众人眼中的"完美主义者"。
+                        </p>
+                        <p class="text-lg leading-relaxed mb-4">
+                            作为雪之下家的次女，她从小就被母亲严格要求，必须在各方面做到完美。这种成长环境造就了她独立自主、冷若冰霜的性格，同时也让她对人际关系产生了恐惧和困惑。
+                        </p>
+                        <p class="text-lg leading-relaxed">
+                            在遇到比企谷八幡和由比滨结衣后，雪乃被迫加入了"侍奉部"，开始帮助其他学生解决各种烦恼。这段经历让她逐渐敞开心扉，学会了与他人建立联系，也开始正视自己内心的情感。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-6">
+                    <!-- 基本信息卡片 -->
+                    <div class="bg-light rounded-xl p-6 shadow-lg">
+                        <h3 class="text-xl font-bold text-primary mb-4 flex items-center">
+                            <i class="fa-solid fa-user-circle mr-2"></i> 基本信息
+                        </h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <span class="w-24 font-medium text-neutral/70">姓名：</span>
+                                <span>雪之下雪乃（ゆきのした ゆきの）</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="w-24 font-medium text-neutral/70">年龄：</span>
+                                <span>17岁</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="w-24 font-medium text-neutral/70">身高：</span>
+                                <span>165cm</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="w-24 font-medium text-neutral/70">生日：</span>
+                                <span>1月3日</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="w-24 font-medium text-neutral/70">星座：</span>
+                                <span>摩羯座</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="w-24 font-medium text-neutral/70">血型：</span>
+                                <span>B型</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="w-24 font-medium text-neutral/70">学校：</span>
+                                <span>总武高中</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="w-24 font-medium text-neutral/70">班级：</span>
+                                <span>2年J组</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="w-24 font-medium text-neutral/70">社团：</span>
+                                <span>侍奉部</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- 性格特点卡片 -->
+                    <div class="bg-light rounded-xl p-6 shadow-lg">
+                        <h3 class="text-xl font-bold text-primary mb-4 flex items-center">
+                            <i class="fa-solid fa-heart mr-2"></i> 性格特点
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center">
+                                <div class="w-24 text-neutral/70">完美主义</div>
+                                <div class="flex-1 bg-gray-200 rounded-full h-2.5">
+                                    <div class="bg-primary h-2.5 rounded-full" style="width: 95%"></div>
+                                </div>
+                                <div class="w-10 text-right font-medium">95%</div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-24 text-neutral/70">独立自主</div>
+                                <div class="flex-1 bg-gray-200 rounded-full h-2.5">
+                                    <div class="bg-primary h-2.5 rounded-full" style="width: 90%"></div>
+                                </div>
+                                <div class="w-10 text-right font-medium">90%</div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-24 text-neutral/70">理性冷静</div>
+                                <div class="flex-1 bg-gray-200 rounded-full h-2.5">
+                                    <div class="bg-primary h-2.5 rounded-full" style="width: 85%"></div>
+                                </div>
+                                <div class="w-10 text-right font-medium">85%</div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-24 text-neutral/70">不善社交</div>
+                                <div class="flex-1 bg-gray-200 rounded-full h-2.5">
+                                    <div class="bg-primary h-2.5 rounded-full" style="width: 70%"></div>
+                                </div>
+                                <div class="w-10 text-right font-medium">70%</div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-24 text-neutral/70">内心温柔</div>
+                                <div class="flex-1 bg-gray-200 rounded-full h-2.5">
+                                    <div class="bg-primary h-2.5 rounded-full" style="width: 80%"></div>
+                                </div>
+                                <div class="w-10 text-right font-medium">80%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 成长历程 -->
+    <section class="py-16 bg-gradient-to-br from-primary/5 to-accent/5">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-bold text-neutral mb-4">成长历程</h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+            </div>
+
+            <div class="max-w-3xl mx-auto">
+                <div class="space-y-8">
+                    <!-- 成长阶段 1 -->
+                    <div class="character-timeline-item">
+                        <h3 class="text-xl font-bold text-primary mb-2">童年时期</h3>
+                        <div class="bg-white rounded-lg p-6 shadow-md">
+                            <p class="text-lg leading-relaxed">
+                                雪乃出生在一个富裕但家教严格的家庭，作为雪之下家的次女，她从小就被母亲要求在各方面都做到完美。母亲的高压教育让她养成了独立自主的性格，但也让她对人际关系产生了恐惧和困惑。
+                            </p>
+                            <p class="text-lg leading-relaxed mt-3">
+                                由于过于优秀，雪乃在学校里没有真正的朋友，她总是独自学习和活动。这种孤独的生活让她更加专注于自我提升，但也让她内心深处渴望能够与他人建立真正的联系。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 成长阶段 2 -->
+                    <div class="character-timeline-item">
+                        <h3 class="text-xl font-bold text-primary mb-2">初中时期</h3>
+                        <div class="bg-white rounded-lg p-6 shadow-md">
+                            <p class="text-lg leading-relaxed">
+                                初中时，雪乃遇到了一个试图接近她的女孩，并尝试与她建立友谊。然而，由于雪乃不擅长表达自己的情感，这段友谊最终以失败告终。这次经历让雪乃更加确信，人际关系是复杂而脆弱的，她选择继续保持孤独。
+                            </p>
+                            <p class="text-lg leading-relaxed mt-3">
+                                为了避免再次受到伤害，雪乃开始刻意保持与他人的距离，她的完美主义倾向也变得更加严重。她认为只有做到完美，才能避免被他人批评和拒绝。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 成长阶段 3 -->
+                    <div class="character-timeline-item">
+                        <h3 class="text-xl font-bold text-primary mb-2">高中时期：加入侍奉部</h3>
+                        <div class="bg-white rounded-lg p-6 shadow-md">
+                            <p class="text-lg leading-relaxed">
+                                进入总武高中后，雪乃因为帮助老师解决了一个学生问题，被老师推荐加入了"侍奉部"。在那里，她遇到了比企谷八幡和由比滨结衣，三人开始一起帮助其他学生解决各种烦恼。
+                            </p>
+                            <p class="text-lg leading-relaxed mt-3">
+                                与八幡和结衣的相处让雪乃逐渐敞开心扉，她开始学会理解他人的感受，并尝试用更加温和的方式与人交流。在解决各种问题的过程中，雪乃也逐渐认识到自己的不足，并开始努力改变自己。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 成长阶段 4 -->
+                    <div class="character-timeline-item">
+                        <h3 class="text-xl font-bold text-primary mb-2">与八幡的羁绊</h3>
+                        <div class="bg-white rounded-lg p-6 shadow-md">
+                            <p class="text-lg leading-relaxed">
+                                在侍奉部的活动中，雪乃与八幡逐渐建立了深厚的羁绊。八幡的直率和独特的解决问题方式让雪乃感到惊讶和困惑，同时也让她对自己的价值观产生了怀疑。
+                            </p>
+                            <p class="text-lg leading-relaxed mt-3">
+                                随着时间的推移，雪乃逐渐意识到，八幡虽然看似玩世不恭，但实际上内心非常温柔和善良。她开始欣赏八幡的优点，并在不知不觉中对他产生了特殊的感情。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 成长阶段 5 -->
+                    <div class="character-timeline-item">
+                        <h3 class="text-xl font-bold text-primary mb-2">自我觉醒与成长</h3>
+                        <div class="bg-white rounded-lg p-6 shadow-md">
+                            <p class="text-lg leading-relaxed">
+                                在经历了一系列的事件后，雪乃逐渐认识到，自己一直以来追求的完美主义其实是一种逃避现实的方式。她开始勇敢地面对自己的内心，尝试接受自己的不完美，并学会与他人建立真正的联系。
+                            </p>
+                            <p class="text-lg leading-relaxed mt-3">
+                                在故事的后期，雪乃变得更加开朗和自信，她与八幡、结衣的关系也更加深厚。她开始积极参与学校活动，并与更多的人建立了友谊。雪乃的成长历程，是一个从孤独到接纳，从完美主义到自我认知的过程。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 人物关系 -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-bold text-neutral mb-4">人物关系</h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 关系卡片 1：比企谷八幡 -->
+                <div class="bg-light rounded-xl p-6 shadow-lg hover:shadow-xl transition-custom group">
+                    <div class="flex items-center mb-6">
+                        <img src="images/八潘.jpg" alt="比企谷八幡" class="w-20 h-20 rounded-full object-cover border-4 border-primary/20 group-hover:border-primary transition-custom">
+                        <div class="ml-4">
+                            <h3 class="text-xl font-bold text-primary group-hover:text-primary/80 transition-custom">比企谷八幡</h3>
+                            <p class="text-neutral/70">侍奉部部长</p>
+                        </div>
+                    </div>
+                    <p class="text-lg leading-relaxed">
+                        雪乃在侍奉部的搭档，两人经常因为解决问题的方式不同而产生摩擦，但也在合作中逐渐理解和信任对方。八幡的直率和独特视角让雪乃对自己的价值观产生了反思，而雪乃的冷静和理性也帮助八幡避免了许多冲动的决定。
+                    </p>
+                    <div class="mt-6 flex justify-between items-center">
+                        <span class="text-sm text-neutral/60">关系密切度：</span>
+                        <div class="flex">
+                            <i class="fa-solid fa-star text-yellow-400"></i>
+                            <i class="fa-solid fa-star text-yellow-400"></i>
+                            <i class="fa-solid fa-star text-yellow-400"></i>
+                            <i class="fa-solid fa-star text-yellow-400"></i>
+                            <i class="fa-regular fa-star-half-stroke text-yellow-400"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 关系卡片 2：由比滨结衣 -->
+                <div class="bg-light rounded-xl p-6 shadow-lg hover:shadow-xl transition-custom group">
+                    <div class="flex items-center mb-6">
+                        <img src="images/结衣.jpg" alt="由比滨结衣" class="w-20 h-20 rounded-full object-cover border-4 border-primary/20 group-hover:border-primary transition-custom">
+                        <div class="ml-4">
+                            <h3 class="text-xl font-bold text-primary group-hover:text-primary/80 transition-custom">由比滨结衣</h3>
+                            <p class="text-neutral/70">侍奉部成员</p>
+                        </div>
+                    </div>
+                    <p class="text-lg leading-relaxed">
+                        雪乃在侍奉部的另一位搭档，与雪乃性格截然不同。结衣的开朗和热情起初让雪乃感到困惑和不适应，但随着时间的推移，两人逐渐建立了深厚的友谊。结衣的乐观态度常常感染雪乃，帮助她看到事情的积极面。
+                    </p>
+                    <div class="mt-6 flex justify-between items-center">
+                        <span class="text-sm text-neutral/60">关系密切度：</span>
+                        <div class="flex">
+                            <i class="fa-solid fa-star text-yellow-400"></i>
+                            <i class="fa-solid fa-star text-yellow-400"></i>
+                            <i class="fa-solid fa-star text-yellow-400"></i>
+                            <i class="fa-solid fa-star text-yellow-400"></i>
+                            <i class="fa-regular fa-star text-yellow-400"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 关系卡片 3：雪之下阳乃 -->
+                <div class="bg-light rounded-xl p-6 shadow-lg hover:shadow-xl transition-custom group">
+                    <div class="flex items-center mb-6">
+                        <img src="images/阳乃.jpg" alt="雪之下阳乃" class="w-20 h-20 rounded-full object-cover border-4 border-primary/20 group-hover:border-primary transition-custom">
+                        <div class="ml-4">
+                            <h3 class="text-xl font-bold text-primary group-hover:text-primary/80 transition-custom">雪之下阳乃</h3>
+                            <p class="text-neutral/70">雪乃的姐姐</p>
+                        </div>
+                    </div>
+                    <p class="text-lg leading-relaxed">
+                        雪乃的姐姐，与雪乃性格迥异。阳乃表面上温柔亲切，但实际上心思缜密，善于操纵他人。她与雪乃的关系复杂而微妙，既关心妹妹，又似乎在刻意疏远她。雪乃对阳乃既尊敬又畏惧，两人之间存在着一种难以言喻的隔阂。
+                    </p>
+                    <div class="mt-6 flex justify-between items-center">
+                        <span class="text-sm text-neutral/60">关系密切度：</span>
+                        <div class="flex">
+                            <i class="fa-solid fa-star text-yellow-400"></i>
+                            <i class="fa-solid fa-star text-yellow-400"></i>
+                            <i class="fa-regular fa-star text-yellow-400"></i>
+                            <i class="fa-regular fa-star text-yellow-400"></i>
+                            <i class="fa-regular fa-star text-yellow-400"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 关系卡片 4：比企谷小町 -->
+                <div class="bg-light rounded-xl p-6 shadow-lg hover:shadow-xl transition-custom group">
+                    <div class="flex items-center mb-6">
+                        <img src="images/妹妹.jpg" alt="比企谷小町" class="w-20 h-20 rounded-full object-cover border-4 border-primary/20 group-hover:border-primary transition-custom">
+                        <div class="ml-4">
+                            <h3 class="text-xl font-bold text-primary group-hover:text-primary/80 transition-custom">比企谷小町</h3>
+                            <p class="text-neutral/70">八幡的妹妹</p>
+                        </div>
+                    </div>
+                    <p class="text-lg leading-relaxed">
+                        八幡的妹妹，与雪乃关系良好。小町的天真烂漫让雪乃感到放松，两人经常一起聊天和购物。小町也很喜欢雪乃，认为她是一个非常优秀的人。雪乃在与小町的相处中，逐渐学会了如何与同龄人建立轻松愉快的关系。
+                    </p>
+                    <div class="mt-6 flex justify-between items-center">
+                        <span class="text-sm text-neutral/60">关系密切度：</span>
+                        <div class="flex">
+                            <i class="fa-solid fa-star text-yellow-400"></i>
+                            <i class="fa-solid fa-star text-yellow-400"></i>
+                            <i class="fa-solid fa-star text-yellow-400"></i>
+                            <i class="fa-regular fa-star text-yellow-400"></i>
+                            <i class="fa-regular fa-star text-yellow-400"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 关系卡片 5：材木座义辉 -->
+                <div class="bg-light rounded-xl p-6 shadow-lg hover:shadow-xl transition-custom group">
+                    <div class="flex items-center mb-6">
+                        <img src="images/材木座义辉.jpg" alt="材木座义辉" class="w-20 h-20 rounded-full object-cover border-4 border-primary/20 group-hover:border-primary transition-custom">
+                        <div class="ml-4">
+                            <h3 class="text-xl font-bold text-primary group-hover:text-primary/80 transition-custom">材木座义辉</h3>
+                            <p class="text-neutral/70">雪乃的同学</p>
+                        </div>
+                    </div>
+                    <p class="text-lg leading-relaxed">
+                        雪乃的同学，对雪乃抱有好感。材木座的热情和直接让雪乃感到困扰，但她也逐渐意识到材木座的真诚和善良。尽管雪乃对材木座没有男女之情，但她仍然尊重他的感情，并与他保持着一定的距离。
+                    </p>
+                    <div class="mt-6 flex justify-between items-center">
+                        <span class="text-sm text-neutral/60">关系密切度：</span>
+                        <div class="flex">
+                            <i class="fa-solid fa-star text-yellow-400"></i>
+                            <i class="fa-solid fa-star text-yellow-400"></i>
+                            <i class="fa-regular fa-star text-yellow-400"></i>
+                            <i class="fa-regular fa-star text-yellow-400"></i>
+                            <i class="fa-regular fa-star text-yellow-400"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 关系卡片 6：平冢静 -->
+                <div class="bg-light rounded-xl p-6 shadow-lg hover:shadow-xl transition-custom group">
+                    <div class="flex items-center mb-6">
+                        <img src="images/老师.jpg" alt="平冢静" class="w-20 h-20 rounded-full object-cover border-4 border-primary/20 group-hover:border-primary transition-custom">
+                        <div class="ml-4">
+                            <h3 class="text-xl font-bold text-primary group-hover:text-primary/80 transition-custom">平冢静</h3>
+                            <p class="text-neutral/70">侍奉部顾问</p>
+                        </div>
+                    </div>
+                    <p class="text-lg leading-relaxed">
+                        雪乃的班主任，也是侍奉部的顾问老师。平冢老师性格直爽，对学生要求严格，但也非常关心他们的成长。雪乃对平冢老师既尊敬又有些畏惧，两人之间保持着一种师生之间的距离，但也存在着一定的信任和理解。
+                    </p>
+                    <div class="mt-6 flex justify-between items-center">
+                        <span class="text-sm text-neutral/60">关系密切度：</span>
+                        <div class="flex">
+                            <i class="fa-solid fa-star text-yellow-400"></i>
+                            <i class="fa-solid fa-star text-yellow-400"></i>
+                            <i class="fa-regular fa-star text-yellow-400"></i>
+                            <i class="fa-regular fa-star text-yellow-400"></i>
+                            <i class="fa-regular fa-star-half-stroke text-yellow-400"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 角色评价 -->
+    <section class="py-16 bg-neutral text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-bold mb-4">角色评价</h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 flex items-center">
+                        <i class="fa-solid fa-quote-left text-primary mr-3"></i>
+                        官方评价
+                    </h3>
+
+                    <div class="bg-white/10 backdrop-blur-sm p-8 rounded-xl">
+                        <p class="text-lg leading-relaxed mb-6">
+                            "雪之下雪乃是一个复杂而立体的角色，她的完美主义并非源于自负，而是源于内心的不安和对自我价值的怀疑。在故事的发展中，我们看到她如何从一个孤独、封闭的少女，逐渐成长为一个能够理解他人、接纳自己的人。她的成长历程不仅让人心疼，更让人感到鼓舞。"
+                        </p>
+                        <div class="flex items-center justify-end">
+                            <span class="text-primary font-medium">—— 原作作者 渡航</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 bg-white/10 backdrop-blur-sm p-8 rounded-xl">
+                        <p class="text-lg leading-relaxed mb-6">
+                            "雪乃的魅力在于她的真实。她不是一个完美的角色，而是一个有着自己的缺点和困惑的普通人。她的挣扎和成长让她变得更加立体和动人，也让观众更容易产生共鸣。她是一个值得我们深入了解和喜爱的角色。"
+                        </p>
+                        <div class="flex items-center justify-end">
+                            <span class="text-primary font-medium">—— 动画导演 及川启</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 flex items-center">
+                        <i class="fa-solid fa-users text-primary mr-3"></i>
+                        粉丝评价
+                    </h3>
+
+                    <div class="space-y-6">
+                        <!-- 粉丝评价 1 -->
+                        <div class="bg-white/10 backdrop-blur-sm p-6 rounded-xl hover:bg-white/15 transition-custom">
+                            <div class="flex items-center mb-4">
+                                <img src="https://picsum.photos/id/1001/100/100" alt="用户头像" class="w-12 h-12 rounded-full object-cover">
+                                <div class="ml-4">
+                                    <h4 class="font-medium">冰之花</h4>
+                                    <div class="flex text-yellow-400 text-sm">
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-white/90">
+                                雪乃的成长真的让我很感动。从一开始的冷漠到后来的逐渐敞开心扉，她的每一步变化都让人感到心疼和欣慰。她教会了我，真正的强大不是完美，而是能够勇敢地面对自己的不足。
+                            </p>
+                        </div>
+
+                        <!-- 粉丝评价 2 -->
+                        <div class="bg-white/10 backdrop-blur-sm p-6 rounded-xl hover:bg-white/15 transition-custom">
+                            <div class="flex items-center mb-4">
+                                <img src="https://picsum.photos/id/1002/100/100" alt="用户头像" class="w-12 h-12 rounded-full object-cover">
+                                <div class="ml-4">
+                                    <h4 class="font-medium">月夜之影</h4>
+                                    <div class="flex text-yellow-400 text-sm">
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-regular fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-white/90">
+                                雪乃的性格很复杂，既有坚强的一面，又有脆弱的一面。她的完美主义其实是一种自我保护，让人感到心疼。我特别喜欢她和八幡之间的互动，那种微妙的感情真的很吸引人。
+                            </p>
+                        </div>
+
+                        <!-- 粉丝评价 3 -->
+                        <div class="bg-white/10 backdrop-blur-sm p-6 rounded-xl hover:bg-white/15 transition-custom">
+                            <div class="flex items-center mb-4">
+                                <img src="https://picsum.photos/id/1003/100/100" alt="用户头像" class="w-12 h-12 rounded-full object-cover">
+                                <div class="ml-4">
+                                    <h4 class="font-medium">文学少女</h4>
+                                    <div class="flex text-yellow-400 text-sm">
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-regular fa-star-half-stroke"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-white/90">
+                                雪乃的台词总是很有深度，每一句都值得细细品味。她对人际关系的看法虽然有些悲观，但却很真实。她的成长不仅仅是个人的成长，也反映了我们每个人在面对人际关系时的困惑和挣扎。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 text-center">
+                        <a href="community.html" class="inline-block px-6 py-3 bg-primary hover:bg-primary/90 text-white font-medium rounded-full transition-custom transform hover:-translate-y-1">
+                            发表你的评价
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 相关导航 -->
+    <section class="py-12 bg-light">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <a href="index.html" class="flex items-center text-primary font-medium hover:text-primary/80 transition-custom mb-4 md:mb-0">
+                    <i class="fa-solid fa-arrow-left mr-2"></i>
+                    返回首页
+                </a>
+
+                <a href="gallery.html" class="flex items-center text-primary font-medium hover:text-primary/80 transition-custom">
+                    查看雪乃图片集
+                    <i class="fa-solid fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- 页脚 -->
+<footer class="bg-neutral text-white py-12">
+    <div class="container mx-auto px-4">
+        <div class="grid md:grid-cols-4 gap-8">
+            <div>
+                <h3 class="text-xl font-bold mb-4">雪之下雪乃的世界</h3>
+                <p class="text-white/70 mb-4">
+                    致力于为粉丝提供最全面的雪之下雪乃相关内容，包括角色解析、精美图片、经典语录等。
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-white/70 hover:text-primary transition-custom">
+                        <i class="fa-brands fa-twitter"></i>
+                    </a>
+                    <a href="#" class="text-white/70 hover:text-primary transition-custom">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="#" class="text-white/70 hover:text-primary transition-custom">
+                        <i class="fa-brands fa-pinterest"></i>
+                    </a>
+                    <a href="#" class="text-white/70 hover:text-primary transition-custom">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-bold mb-4">快速链接</h3>
+                <ul class="space-y-2">
+                    <li><a href="index.html" class="text-white/70 hover:text-primary transition-custom">首页</a></li>
+                    <li><a href="#" class="text-white/70 hover:text-primary transition-custom">角色介绍</a></li>
+                    <li><a href="gallery.html" class="text-white/70 hover:text-primary transition-custom">图片集</a></li>
+                    <li><a href="quotes.html" class="text-white/70 hover:text-primary transition-custom">经典语录</a></li>
+                    <li><a href="community.html" class="text-white/70 hover:text-primary transition-custom">粉丝社区</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-bold mb-4">相关资源</h3>
+                <ul class="space-y-2">
+                    <li><a href="#" class="text-white/70 hover:text-primary transition-custom">我的青春恋爱物语果然有问题</a></li>
+                    <li><a href="#" class="text-white/70 hover:text-primary transition-custom">官方网站</a></li>
+                    <li><a href="#" class="text-white/70 hover:text-primary transition-custom">角色设定集</a></li>
+                    <li><a href="#" class="text-white/70 hover:text-primary transition-custom">原声音乐</a></li>
+                    <li><a href="#" class="text-white/70 hover:text-primary transition-custom">购买周边</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-bold mb-4">联系我们</h3>
+                <ul class="space-y-2">
+                    <li class="flex items-center">
+                        <i class="fa-solid fa-envelope text-primary mr-2"></i>
+                        <span class="text-white/70">contact@yukino-world.com</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fa-solid fa-map-marker text-primary mr-2"></i>
+                        <span class="text-white/70">东京都港区赤坂9-7-1</span>
+                    </li>
+                </ul>
+
+                <a href="#" class="inline-block mt-4 px-4 py-2 bg-primary/20 hover:bg-primary/30 text-white rounded-lg transition-custom">
+                    提交建议
+                </a>
+            </div>
+        </div>
+
+        <div class="border-t border-white/10 mt-10 pt-6 text-center text-white/50 text-sm">
+            <p>© 2025 雪之下雪乃的世界 版权所有</p>
+        </div>
+    </div>
+</footer>
+
+<!-- JavaScript -->
+<script>
+    // 导航栏滚动效果
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            navbar.classList.add('bg-white', 'shadow-md');
+            navbar.classList.remove('bg-transparent');
+        } else {
+            navbar.classList.remove('bg-white', 'shadow-md');
+            navbar.classList.add('bg-transparent');
+        }
+    });
+
+    // 移动端菜单切换
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuToggle.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+    });
+
+    // 平滑滚动
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+
+                // 如果是移动端，点击后关闭菜单
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                }
+            }
+        });
+    });
+
+    // 添加动画类
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.animate-fade-in').forEach((el, index) => {
+            el.style.opacity = '1';
+            el.style.transform = 'translateY(0)';
+            el.style.transition = `opacity 0.8s ease ${0.1 * index}s, transform 0.8s ease ${0.1 * index}s`;
+        });
+    });
+
+    // 人物关系卡片悬停效果
+    document.querySelectorAll('.group').forEach(card => {
+        card.addEventListener('mouseenter', () => {
+            const img = card.querySelector('img');
+            img.style.transform = 'scale(1.05)';
+        });
+
+        card.addEventListener('mouseleave', () => {
+            const img = card.querySelector('img');
+            img.style.transform = 'scale(1)';
+        });
+    });
+</script>
+</body>
+</html>

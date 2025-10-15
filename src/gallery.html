@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>雪之下雪乃 | 高清图片集</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4A6FA5', // 雪乃蓝
+                        secondary: '#D8E1E9', // 柔和白
+                        accent: '#A8DADC', // 点缀蓝
+                        neutral: '#2C3E50', // 深灰
+                        light: '#F8F9FA', // 浅灰
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            }
+            .bg-blur {
+                backdrop-filter: blur(8px);
+            }
+            .transition-custom {
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .image-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 1.5rem;
+            }
+            .masonry-grid {
+                column-count: 1;
+                column-gap: 1.5rem;
+            }
+            @screen md {
+                .masonry-grid {
+                    column-count: 2;
+                }
+            }
+            @screen lg {
+                .masonry-grid {
+                    column-count: 3;
+                }
+            }
+            .masonry-item {
+                break-inside: avoid;
+                margin-bottom: 1.5rem;
+            }
+            .image-card {
+                @apply bg-white rounded-xl overflow-hidden shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+            }
+            .image-wrapper {
+                @apply overflow-hidden relative;
+            }
+            .image-wrapper img {
+                @apply w-full h-auto object-cover transition-transform duration-500 hover:scale-105;
+            }
+            .image-overlay {
+                @apply absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-end p-6;
+            }
+            .modal {
+                @apply fixed inset-0 z-50 flex items-center justify-center bg-black/80 opacity-0 pointer-events-none transition-opacity duration-300;
+            }
+            .modal.active {
+                @apply opacity-100 pointer-events-auto;
+            }
+            .modal-content {
+                @apply max-w-4xl w-full max-h-[90vh] bg-white rounded-xl overflow-hidden transform scale-95 transition-transform duration-300;
+            }
+            .modal.active .modal-content {
+                @apply scale-100;
+            }
+            .scrollbar-hidden::-webkit-scrollbar {
+                display: none;
+            }
+            .scrollbar-hidden {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-light font-sans text-neutral">
+<!-- 导航栏 -->
+<header id="navbar" class="fixed w-full z-50 transition-all duration-300">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center bg-white/80 backdrop-blur-md rounded-b-lg shadow-md">
+        <a href="index.html" class="flex items-center space-x-2">
+            <img src="images/000.jpg" alt="雪之下雪乃" class="w-10 h-10 rounded-full object-cover">
+            <span class="text-xl font-bold text-primary">雪之下雪乃的世界</span>
+        </a>
+
+        <!-- 桌面导航 -->
+        <nav class="hidden md:flex items-center space-x-8">
+            <a href="index.html" class="font-medium text-neutral hover:text-primary transition-custom">首页</a>
+            <a href="character.html" class="font-medium text-neutral hover:text-primary transition-custom">角色介绍</a>
+            <a href="#" class="font-medium text-primary hover:text-primary/80 transition-custom">图片集</a>
+            <a href="quotes.html" class="font-medium text-neutral hover:text-primary transition-custom">经典语录</a>
+            <a href="community.html" class="font-medium text-neutral hover:text-primary transition-custom">粉丝社区</a>
+        </nav>
+
+        <!-- 移动端菜单按钮 -->
+        <button id="menu-toggle" class="md:hidden text-neutral focus:outline-none">
+            <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+    </div>
+
+    <!-- 移动端导航菜单 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-md shadow-lg absolute w-full rounded-b-lg">
+        <div class="container mx-auto px-4 py-3 flex flex-col space-y-4">
+            <a href="index.html" class="font-medium text-neutral py-2 border-b border-gray-100 hover:text-primary transition-custom">首页</a>
+            <a href="character.html" class="font-medium text-neutral py-2 border-b border-gray-100 hover:text-primary transition-custom">角色介绍</a>
+            <a href="#" class="font-medium text-primary py-2 border-b border-gray-100">图片集</a>
+            <a href="quotes.html" class="font-medium text-neutral py-2 border-b border-gray-100 hover:text-primary transition-custom">经典语录</a>
+            <a href="community.html" class="font-medium text-neutral py-2 hover:text-primary transition-custom">粉丝社区</a>
+        </div>
+    </div>
+</header>
+
+<!-- 主内容区 -->
+<main>
+    <!-- 页面头部 -->
+    <section class="relative h-72 flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="images/1.jpg" alt="雪之下雪乃" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-black/40"></div>
+        </div>
+
+        <div class="container mx-auto px-4 z-10 text-center">
+            <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold text-white text-shadow mb-4">
+                高清图片集
+            </h1>
+            <p class="text-[clamp(1rem,2vw,1.2rem)] text-white text-shadow max-w-2xl mx-auto">
+                收集了雪之下雪乃在《我的青春恋爱物语果然有问题》中的精美形象，每一张都值得珍藏
+            </p>
+        </div>
+    </section>
+
+    <!-- 筛选栏 -->
+    <section class="py-8 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8">
+                <div class="mb-4 md:mb-0">
+                    <h2 class="text-2xl font-bold text-neutral">精选图片</h2>
+                    <p class="text-neutral/70">共 <span class="text-primary font-medium">128</span> 张图片</p>
+                </div>
+
+                <div class="w-full md:w-auto flex flex-col sm:flex-row gap-4">
+                    <div class="relative">
+                        <select class="appearance-none bg-light border border-gray-200 text-neutral rounded-lg py-2 pl-4 pr-10 leading-tight focus:outline-none focus:bg-white focus:border-primary transition-custom">
+                            <option>全部类别</option>
+                            <option>日常</option>
+                            <option>校服</option>
+                            <option>泳装</option>
+                            <option>礼服</option>
+                            <option>Q版</option>
+                            <option>同人作品</option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-neutral">
+                            <i class="fa-solid fa-chevron-down text-xs"></i>
+                        </div>
+                    </div>
+
+                    <div class="relative">
+                        <select class="appearance-none bg-light border border-gray-200 text-neutral rounded-lg py-2 pl-4 pr-10 leading-tight focus:outline-none focus:bg-white focus:border-primary transition-custom">
+                            <option>最新上传</option>
+                            <option>最多浏览</option>
+                            <option>最高评分</option>
+                            <option>随机排序</option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-neutral">
+                            <i class="fa-solid fa-chevron-down text-xs"></i>
+                        </div>
+                    </div>
+
+                    <div class="flex space-x-2">
+                        <button class="bg-primary text-white p-2 rounded-lg hover:bg-primary/90 transition-custom">
+                            <i class="fa-solid fa-th-large"></i>
+                        </button>
+                        <button class="bg-light text-neutral p-2 rounded-lg hover:bg-gray-200 transition-custom">
+                            <i class="fa-solid fa-th-list"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 标签筛选 -->
+            <div class="flex flex-wrap gap-2 mb-8">
+                <button class="px-4 py-2 bg-primary text-white rounded-full text-sm font-medium hover:bg-primary/90 transition-custom">
+                    全部
+                </button>
+                <button class="px-4 py-2 bg-light text-neutral rounded-full text-sm font-medium hover:bg-gray-200 transition-custom">
+                    雪乃单人
+                </button>
+                <button class="px-4 py-2 bg-light text-neutral rounded-full text-sm font-medium hover:bg-gray-200 transition-custom">
+                    与八幡
+                </button>
+                <button class="px-4 py-2 bg-light text-neutral rounded-full text-sm font-medium hover:bg-gray-200 transition-custom">
+                    与结衣
+                </button>
+                <button class="px-4 py-2 bg-light text-neutral rounded-full text-sm font-medium hover:bg-gray-200 transition-custom">
+                    校服
+                </button>
+                <button class="px-4 py-2 bg-light text-neutral rounded-full text-sm font-medium hover:bg-gray-200 transition-custom">
+                    冬季
+                </button>
+                <button class="px-4 py-2 bg-light text-neutral rounded-full text-sm font-medium hover:bg-gray-200 transition-custom">
+                    夏季
+                </button>
+                <button class="px-4 py-2 bg-light text-neutral rounded-full text-sm font-medium hover:bg-gray-200 transition-custom">
+                    活动场景
+                </button>
+                <button class="px-4 py-2 bg-light text-neutral rounded-full text-sm font-medium hover:bg-gray-200 transition-custom">
+                    同人图
+                </button>
+                <button class="px-4 py-2 bg-light text-neutral rounded-full text-sm font-medium hover:bg-gray-200 transition-custom">
+                    官方插画
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 图片展示区 -->
+    <section class="py-12 bg-light">
+        <div class="container mx-auto px-4">
+            <!-- 图片网格 -->
+            <div class="masonry-grid">
+                <!-- 图片项 1 -->
+                <div class="masonry-item">
+                    <div class="image-card">
+                        <div class="image-wrapper" data-img="images/1.jpg">
+                            <img src="images/1.jpg" alt="雪之下雪乃" class="w-full h-auto">
+                            <div class="image-overlay">
+                                <div>
+                                    <h3 class="text-white font-bold">日常校服</h3>
+                                    <p class="text-white/80 text-sm">雪乃在校园的日常形象</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 flex justify-between items-center">
+                            <div class="flex items-center space-x-2">
+                                <button class="text-neutral hover:text-primary transition-custom">
+                                    <i class="fa-regular fa-heart"></i>
+                                </button>
+                                <span class="text-neutral/70 text-sm">128</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <button class="text-neutral hover:text-primary transition-custom">
+                                    <i class="fa-regular fa-comment"></i>
+                                </button>
+                                <span class="text-neutral/70 text-sm">24</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <button class="text-neutral hover:text-primary transition-custom">
+                                    <i class="fa-regular fa-bookmark"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图片项 2 -->
+                <div class="masonry-item">
+                    <div class="image-card">
+                        <div class="image-wrapper" data-img="https://picsum.photos/id/1012/800/600">
+                            <img src="images/图1.jpg" alt="雪之下雪乃" class="w-full h-auto">
+                            <div class="image-overlay">
+                                <div>
+                                    <h3 class="text-white font-bold">图书馆场景</h3>
+                                    <p class="text-white/80 text-sm">雪乃在图书馆阅读的样子</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 flex justify-between items-center">
+                            <div class="flex items-center space-x-2">
+                                <button class="text-neutral hover:text-primary transition-custom">
+                                    <i class="fa-regular fa-heart"></i>
+                                </button>
+                                <span class="text-neutral/70 text-sm">95</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <button class="text-neutral hover:text-primary transition-custom">
+                                    <i class="fa-regular fa-comment"></i>
+                                </button>
+                                <span class="text-neutral/70 text-sm">16</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <button class="text-neutral hover:text-primary transition-custom">
+                                    <i class="fa-regular fa-bookmark"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图片项 3 -->
+                <div class="masonry-item">
+                    <div class="image-card">
+                        <div class="image-wrapper" data-img="https://picsum.photos/id/1013/800/1000">
+                            <img src="images/图2.jpg" alt="雪之下雪乃" class="w-full h-auto">
+                            <div class="image-overlay">
+                                <div>
+                                    <h3 class="text-white font-bold">冬季外套</h3>
+                                    <p class="text-white/80 text-sm">雪乃穿着冬季外套的样子</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 flex justify-between items-center">
+                            <div class="flex items-center space-x-2">
+                                <button class="text-neutral hover:text-primary transition-custom">
+                                    <i class="fa-regular fa-heart"></i>
+                                </button>
+                                <span class="text-neutral/70 text-sm">156</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <button class="text-neutral hover:text-primary transition-custom">
+                                    <i class="fa-regular fa-comment"></i>
+                                </button>
+                                <span class="text-neutral/70 text-sm">32</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <button class="text-neutral hover:text-primary transition-custom">
+                                    <i class="fa-regular fa-bookmark"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图片项 4 -->
+                <div class="masonry-item">
+                    <div class="image-card">
+                        <div class="image-wrapper" data-img="https://picsum.photos/id/1014/800/600">
+                            <img src="images/图3.jpg" alt="雪之下雪乃" class="w-full h-auto">
+                            <div class="image-overlay">
+                                <div>
+                                    <h3 class="text-white font-bold">泳装造型</h3>
+                                    <p class="text-white/80 text-sm">雪乃的夏日泳装形象</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 flex justify-between items-center">
+                            <div class="flex items-center space-x-2">
+                                <button class="text-neutral hover:text-primary transition-custom">
+                                    <i class="fa-regular fa-heart"></i>
+                                </button>
+                                <span class="text-neutral/70 text-sm">203</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <button class="text-neutral hover:text-primary transition-custom">
+                                    <i class="fa-regular fa-comment"></i>
+                                </button>
+                                <span class="text-neutral/70 text-sm">45</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <button class="text-neutral hover:text-primary transition-custom">
+                                    <i class="fa-regular fa-bookmark"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图片项 5 -->
+                <div class="masonry-item">
+                    <div class="image-card">
+                        <div class="image-wrapper" data-img="https://picsum.photos/id/1015/800/1100">
+                            <img src="images/图4.jpg" alt="雪之下雪乃" class="w-full h-auto">
+                            <div class="image-overlay">
+                                <div>
+                                    <h3 class="text-white font-bold">正式礼服</h3>
+                                    <p class="text-white/80 text-sm">雪乃穿着正式礼服的样子</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 flex justify-between items-center">
+                            <div class="flex items-center space-x-2">
+                                <button class="text-neutral hover:text-primary transition-custom">
+                                    <i class="fa-regular fa-heart"></i>
+                                </button>
+                                <span class="text-neutral/70 text-sm">187</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <button class="text-neutral hover:text-primary transition-custom">
+                                    <i class="fa-regular fa-comment"></i>
+                                </button>
+                                <span class="text-neutral/70 text-sm">38</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <button class="text-neutral hover:text-primary transition-custom">
+                                    <i class="fa-regular fa-bookmark"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图片项 6 -->
+                <div class="masonry-item">
+                    <div class="image-card">
+                        <div class="image-wrapper" data-img="https://picsum.photos/id/1016/800/700">
+                            <img src="images/图5.jpg" alt="雪之下雪乃" class="w-full h-auto">
+                            <div class="image-overlay">
+                                <div>
+                                    <h3 class="text-white font-bold">与八幡</h3>
+                                    <p class="text-white/80 text-sm">雪乃与比企谷八幡的互动场景</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 flex justify-between items-center">
+                            <div class="flex items-center space-x-2">
+                                <button class="text-neutral hover:text-primary transition-custom">
+                                    <i class="fa-regular fa-heart"></i>
+                                </button>
+                                <span class="text-neutral/70 text-sm">245</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <button class="text-neutral hover:text-primary transition-custom">
+                                    <i class="fa-regular fa-comment"></i>
+                                </button>
+                                <span class="text-neutral/70 text-sm">57</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <button class="text-neutral hover:text-primary transition-custom">
+                                    <i class="fa-regular fa-bookmark"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图片项 7 -->
+                <div class="masonry-item">
+                    <div class="image-card">
+                        <div class="image-wrapper" data-img="https://picsum.photos/id/1017/800/900">
+                            <img src="images/图6.jpg" alt="雪之下雪乃" class="w-full h-auto">
+                            <div class="image-overlay">
+                                <div>
+                                    <h3 class="text-white font-bold">Q版形象</h3>
+                                    <p class="text-white/80 text-sm">雪乃的Q版可爱形象</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 flex justify-between items-center">
+                            <div class="flex items-center space-x-2">
+                                <button class="text-neutral hover:text-primary transition-custom">
+                                    <i class="fa-regular fa-heart"></i>
+                                </button>
+                                <span class="text-neutral/70 text-sm">132</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <button class="text-neutral hover:text-primary transition-custom">
+                                    <i class="fa-regular fa-comment"></i>
+                                </button>
+                                <span class="text-neutral/70 text-sm">29</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <button class="text-neutral hover:text-primary transition-custom">
+                                    <i class="fa-regular fa-bookmark"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图片项 8 -->
+                <div class="masonry-item">
+                    <div class="image-card">
+                        <div class="image-wrapper" data-img="https://picsum.photos/id/1018/800/650">
+                            <img src="images/图7.jpg" alt="雪之下雪乃" class="w-full h-auto">
+                            <div class="image-overlay">
+                                <div>
+                                    <h3 class="text-white font-bold">与结衣</h3>
+                                    <p class="text-white/80 text-sm">雪乃与由比滨结衣的互动场景</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 flex justify-between items-center">
+                            <div class="flex items-center space-x-2">
+                                <button class="text-neutral hover:text-primary transition-custom">
+                                    <i class="fa-regular fa-heart"></i>
+                                </button>
+                                <span class="text-neutral/70 text-sm">178</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <button class="text-neutral hover:text-primary transition-custom">
+                                    <i class="fa-regular fa-comment"></i>
+                                </button>
+                                <span class="text-neutral/70 text-sm">41</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <button class="text-neutral hover:text-primary transition-custom">
+                                    <i class="fa-regular fa-bookmark"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图片项 9 -->
+                <div class="masonry-item">
+                    <div class="image-card">
+                        <div class="image-wrapper" data-img="https://picsum.photos/id/1019/800/1050">
+                            <img src="images/图8.jpg" alt="雪之下雪乃" class="w-full h-auto">
+                            <div class="image-overlay">
+                                <div>
+                                    <h3 class="text-white font-bold">官方插画</h3>
+                                    <p class="text-white/80 text-sm">精美的官方插画作品</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 flex justify-between items-center">
+                            <div class="flex items-center space-x-2">
+                                <button class="text-neutral hover:text-primary transition-custom">
+                                    <i class="fa-regular fa-heart"></i>
+                                </button>
+                                <span class="text-neutral/70 text-sm">215</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <button class="text-neutral hover:text-primary transition-custom">
+                                    <i class="fa-regular fa-comment"></i>
+                                </button>
+                                <span class="text-neutral/70 text-sm">48</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <button class="text-neutral hover:text-primary transition-custom">
+                                    <i class="fa-regular fa-bookmark"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 加载更多按钮 -->
+            <div class="mt-12 text-center">
+                <button class="px-8 py-3 bg-primary text-white font-medium rounded-full hover:bg-primary/90 transition-custom transform hover:-translate-y-1 shadow-lg">
+                    加载更多图片
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 相关导航 -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <a href="character.html" class="flex items-center text-primary font-medium hover:text-primary/80 transition-custom mb-4 md:mb-0">
+                    <i class="fa-solid fa-arrow-left mr-2"></i>
+                    返回角色介绍
+                </a>
+
+                <a href="quotes.html" class="flex items-center text-primary font-medium hover:text-primary/80 transition-custom">
+                    查看经典语录
+                    <i class="fa-solid fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- 页脚 -->
+<footer class="bg-neutral text-white py-12">
+    <div class="container mx-auto px-4">
+        <div class="grid md:grid-cols-4 gap-8">
+            <div>
+                <h3 class="text-xl font-bold mb-4">雪之下雪乃的世界</h3>
+                <p class="text-white/70 mb-4">
+                    致力于为粉丝提供最全面的雪之下雪乃相关内容，包括角色解析、精美图片、经典语录等。
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-white/70 hover:text-primary transition-custom">
+                        <i class="fa-brands fa-twitter"></i>
+                    </a>
+                    <a href="#" class="text-white/70 hover:text-primary transition-custom">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="#" class="text-white/70 hover:text-primary transition-custom">
+                        <i class="fa-brands fa-pinterest"></i>
+                    </a>
+                    <a href="#" class="text-white/70 hover:text-primary transition-custom">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-bold mb-4">快速链接</h3>
+                <ul class="space-y-2">
+                    <li><a href="index.html" class="text-white/70 hover:text-primary transition-custom">首页</a></li>
+                    <li><a href="character.html" class="text-white/70 hover:text-primary transition-custom">角色介绍</a></li>
+                    <li><a href="#" class="text-white/70 hover:text-primary transition-custom">图片集</a></li>
+                    <li><a href="quotes.html" class="text-white/70 hover:text-primary transition-custom">经典语录</a></li>
+                    <li><a href="community.html" class="text-white/70 hover:text-primary transition-custom">粉丝社区</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-bold mb-4">相关资源</h3>
+                <ul class="space-y-2">
+                    <li><a href="#" class="text-white/70 hover:text-primary transition-custom">我的青春恋爱物语果然有问题</a></li>
+                    <li><a href="#" class="text-white/70 hover:text-primary transition-custom">官方网站</a></li>
+                    <li><a href="#" class="text-white/70 hover:text-primary transition-custom">角色设定集</a></li>
+                    <li><a href="#" class="text-white/70 hover:text-primary transition-custom">原声音乐</a></li>
+                    <li><a href="#" class="text-white/70 hover:text-primary transition-custom">购买周边</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-bold mb-4">联系我们</h3>
+                <ul class="space-y-2">
+                    <li class="flex items-center">
+                        <i class="fa-solid fa-envelope text-primary mr-2"></i>
+                        <span class="text-white/70">contact@yukino-world.com</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fa-solid fa-map-marker text-primary mr-2"></i>
+                        <span class="text-white/70">东京都港区赤坂9-7-1</span>
+                    </li>
+                </ul>
+
+                <a href="#" class="inline-block mt-4 px-4 py-2 bg-primary/20 hover:bg-primary/30 text-white rounded-lg transition-custom">
+                    提交建议
+                </a>
+            </div>
+        </div>
+
+        <div class="border-t border-white/10 mt-10 pt-6 text-center text-white/50 text-sm">
+            <p>© 2025 雪之下雪乃的世界 版权所有</p>
+        </div>
+    </div>
+</footer>
+
+<!-- 图片查看模态框 -->
+<div id="image-modal" class="modal">
+    <div class="modal-content">
+        <div class="relative">
+            <button id="close-modal" class="absolute top-4 right-4 text-white bg-black/50 hover:bg-black/70 w-10 h-10 rounded-full flex items-center justify-center transition-custom z-10">
+                <i class="fa-solid fa-times"></i>
+            </button>
+
+            <div class="bg-black">
+                <img id="modal-image" src="" alt="雪之下雪乃" class="max-w-full max-h-[70vh] mx-auto">
+            </div>
+
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 id="modal-title" class="text-xl font-bold text-neutral">图片标题</h3>
+                    <div class="flex space-x-4">
+                        <button class="text-neutral hover:text-primary transition-custom">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+                        <button class="text-neutral hover:text-primary transition-custom">
+                            <i class="fa-regular fa-bookmark"></i>
+                        </button>
+                        <button class="text-neutral hover:text-primary transition-custom">
+                            <i class="fa-solid fa-share-alt"></i>
+                        </button>
+                        <button class="text-neutral hover:text-primary transition-custom">
+                            <i class="fa-solid fa-download"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <p id="modal-description" class="text-neutral/70 mb-6">图片描述</p>
+
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center space-x-2">
+                        <img src="https://picsum.photos/id/1001/50/50" alt="上传者" class="w-8 h-8 rounded-full">
+                        <span class="text-neutral/70 text-sm">雪乃爱好者</span>
+                    </div>
+
+                    <div class="flex space-x-6">
+                        <div class="flex items-center space-x-1">
+                            <i class="fa-regular fa-heart text-neutral/70"></i>
+                            <span class="text-neutral/70 text-sm">245</span>
+                        </div>
+                        <div class="flex items-center space-x-1">
+                            <i class="fa-regular fa-comment text-neutral/70"></i>
+                            <span class="text-neutral/70 text-sm">57</span>
+                        </div>
+                        <div class="flex items-center space-x-1">
+                            <i class="fa-regular fa-eye text-neutral/70"></i>
+                            <span class="text-neutral/70 text-sm">1,245</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript -->
+<script>
+    // 导航栏滚动效果
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            navbar.classList.add('bg-white', 'shadow-md');
+            navbar.classList.remove('bg-transparent');
+        } else {
+            navbar.classList.remove('bg-white', 'shadow-md');
+            navbar.classList.add('bg-transparent');
+        }
+    });
+
+    // 移动端菜单切换
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuToggle.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+    });
+
+    // 平滑滚动
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+
+                // 如果是移动端，点击后关闭菜单
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                }
+            }
+        });
+    });
+
+    // 图片模态框
+    const imageModal = document.getElementById('image-modal');
+    const modalImage = document.getElementById('modal-image');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDescription = document.getElementById('modal-description');
+    const closeModal = document.getElementById('close-modal');
+
+    // 打开模态框
+    document.querySelectorAll('.image-wrapper').forEach(wrapper => {
+        wrapper.addEventListener('click', () => {
+            const imgSrc = wrapper.getAttribute('data-img');
+            const imgTitle = wrapper.querySelector('h3').textContent;
+            const imgDescription = wrapper.querySelector('p').textContent;
+
+            modalImage.src = imgSrc;
+            modalTitle.textContent = imgTitle;
+            modalDescription.textContent = imgDescription;
+
+            imageModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+    });
+
+    // 关闭模态框
+    closeModal.addEventListener('click', () => {
+        imageModal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    });
+
+    // 点击模态框背景关闭
+    imageModal.addEventListener('click', (e) => {
+        if (e.target === imageModal) {
+            imageModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+    });
+
+    // 添加动画类
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.animate-fade-in').forEach((el, index) => {
+            el.style.opacity = '1';
+            el.style.transform = 'translateY(0)';
+            el.style.transition = `opacity 0.8s ease ${0.1 * index}s, transform 0.8s ease ${0.1 * index}s`;
+        });
+    });
+
+    // 滚动时的淡入效果
+    const fadeElements = document.querySelectorAll('.fade-in-section');
+
+    const fadeInObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                fadeInObserver.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.1
+    });
+
+    fadeElements.forEach(element => {
+        fadeInObserver.observe(element);
+    });
+
+    // 无限滚动加载更多图片（模拟）
+    let page = 1;
+    const loadMoreBtn = document.querySelector('.mt-12 button');
+
+    loadMoreBtn.addEventListener('click', () => {
+        loadMoreBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> 加载中...';
+
+        // 模拟加载延迟
+        setTimeout(() => {
+            page++;
+            // 这里可以添加实际的加载更多图片逻辑
+            loadMoreBtn.innerHTML = '加载更多图片';
+
+            // 模拟加载完成
+            if (page > 3) {
+                loadMoreBtn.disabled = true;
+                loadMoreBtn.innerHTML = '没有更多图片了';
+                loadMoreBtn.classList.add('bg-gray-400', 'cursor-not-allowed');
+                loadMoreBtn.classList.remove('bg-primary', 'hover:bg-primary/90');
+            }
+        }, 1500);
+    });
+</script>
+</body>
+</html>

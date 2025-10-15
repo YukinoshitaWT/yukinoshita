@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>雪之下雪乃的世界</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4A6FA5', // 雪乃蓝
+                        secondary: '#D8E1E9', // 柔和白
+                        accent: '#A8DADC', // 点缀蓝
+                        neutral: '#2C3E50', // 深灰
+                        light: '#F8F9FA', // 浅灰
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            }
+            .bg-blur {
+                backdrop-filter: blur(8px);
+            }
+            .transition-custom {
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-light font-sans text-neutral">
+<!-- 导航栏 -->
+<header id="navbar" class="fixed w-full z-50 transition-all duration-300">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center bg-white/80 backdrop-blur-md rounded-b-lg shadow-md">
+        <a href="#" class="flex items-center space-x-2">
+            <img src="images/000.jpg" alt="雪之下雪乃" class="w-10 h-10 rounded-full object-cover">
+            <span class="text-xl font-bold text-primary">雪之下雪乃的世界</span>
+        </a>
+
+        <!-- 桌面导航 -->
+        <nav class="hidden md:flex items-center space-x-8">
+            <a href="#" class="font-medium text-primary hover:text-primary/80 transition-custom">首页</a>
+            <a href="character.html" class="font-medium text-neutral hover:text-primary transition-custom">角色介绍</a>
+            <a href="gallery.html" class="font-medium text-neutral hover:text-primary transition-custom">图片集</a>
+            <a href="quotes.html" class="font-medium text-neutral hover:text-primary transition-custom">经典语录</a>
+            <a href="community.html" class="font-medium text-neutral hover:text-primary transition-custom">粉丝社区</a>
+        </nav>
+
+        <!-- 移动端菜单按钮 -->
+        <button id="menu-toggle" class="md:hidden text-neutral focus:outline-none">
+            <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+    </div>
+
+    <!-- 移动端导航菜单 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-md shadow-lg absolute w-full rounded-b-lg">
+        <div class="container mx-auto px-4 py-3 flex flex-col space-y-4">
+            <a href="#" class="font-medium text-primary py-2 border-b border-gray-100">首页</a>
+            <a href="character.html" class="font-medium text-neutral py-2 border-b border-gray-100 hover:text-primary transition-custom">角色介绍</a>
+            <a href="gallery.html" class="font-medium text-neutral py-2 border-b border-gray-100 hover:text-primary transition-custom">图片集</a>
+            <a href="quotes.html" class="font-medium text-neutral py-2 border-b border-gray-100 hover:text-primary transition-custom">经典语录</a>
+            <a href="community.html" class="font-medium text-neutral py-2 hover:text-primary transition-custom">粉丝社区</a>
+        </div>
+    </div>
+</header>
+
+<!-- 主内容区 -->
+<main>
+    <!-- 英雄区/轮播图 -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <div id="carousel" class="h-full w-full">
+                <div class="carousel-item absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out bg-cover bg-center" style="background-image: url('images/轮换图1.jpg');">
+                    <div class="absolute inset-0 bg-gradient-to-b from-black/60 to-black/30"></div>
+                </div>
+                <div class="carousel-item absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out bg-cover bg-center" style="background-image: url('images/轮换图2.jpg');">
+                    <div class="absolute inset-0 bg-gradient-to-b from-black/60 to-black/30"></div>
+                </div>
+                <div class="carousel-item absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out bg-cover bg-center" style="background-image: url('images/轮换图3.jpg');">
+                    <div class="absolute inset-0 bg-gradient-to-b from-black/60 to-black/30"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container mx-auto px-4 z-10 text-center">
+            <h1 class="text-[clamp(2.5rem,8vw,5rem)] font-bold text-white text-shadow mb-6 opacity-0 animate-fade-in" style="animation-delay: 0.5s;">
+                雪之下雪乃
+            </h1>
+            <p class="text-[clamp(1.2rem,3vw,1.8rem)] text-white text-shadow max-w-3xl mx-auto mb-10 opacity-0 animate-fade-in" style="animation-delay: 1s;">
+                完美主义者的孤独与成长，在冰冷外表下寻找真实的自我
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4 opacity-0 animate-fade-in" style="animation-delay: 1.5s;">
+                <a href="#about" class="px-8 py-3 bg-primary hover:bg-primary/90 text-white font-medium rounded-full shadow-lg hover:shadow-xl transition-custom transform hover:-translate-y-1">
+                    了解更多
+                </a>
+                <a href="gallery.html" class="px-8 py-3 bg-white/20 backdrop-blur-md hover:bg-white/30 text-white font-medium rounded-full shadow-lg hover:shadow-xl transition-custom transform hover:-translate-y-1">
+                    查看图片集
+                </a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-8 left-0 right-0 text-center z-10">
+            <a href="#about" class="text-white animate-bounce inline-block">
+                <i class="fa-solid fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- 关于雪乃 -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-bold text-neutral mb-4">关于雪之下雪乃</h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="relative">
+                    <img src="./images/主页图.jpg" alt="雪之下雪乃" class="w-full h-auto rounded-xl shadow-xl object-cover transform hover:scale-[1.02] transition-custom duration-500">
+                    <div class="absolute -bottom-6 -right-6 bg-white p-4 rounded-lg shadow-lg hidden md:block">
+                        <p class="text-primary font-medium">"努力是不会背叛自己的，虽然梦想会背叛。"</p>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-bold text-primary">角色简介</h3>
+                    <p class="text-lg leading-relaxed">
+                        雪之下雪乃是日本轻小说《我的青春恋爱物语果然有问题》及其衍生作品中的女主角之一。她是总武高中二年级生，成绩优异，运动万能，容姿端丽，是众人眼中的"完美主义者"。
+                    </p>
+                    <p class="text-lg leading-relaxed">
+                        然而，她的完美主义源于对自己的严苛要求和对人际关系的恐惧。在遇到比企谷八幡和由比滨结衣后，她逐渐敞开心扉，学会了与他人建立联系，也开始正视自己内心的情感。
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-4 mt-8">
+                        <div class="bg-secondary/30 p-5 rounded-lg hover:shadow-md transition-custom">
+                            <h4 class="font-bold text-primary mb-2 flex items-center">
+                                <i class="fa-solid fa-graduation-cap mr-2"></i> 身份
+                            </h4>
+                            <p>总武高中二年级学生</p>
+                        </div>
+                        <div class="bg-secondary/30 p-5 rounded-lg hover:shadow-md transition-custom">
+                            <h4 class="font-bold text-primary mb-2 flex items-center">
+                                <i class="fa-solid fa-book mr-2"></i> 特长
+                            </h4>
+                            <p>全学科优秀、运动全能</p>
+                        </div>
+                        <div class="bg-secondary/30 p-5 rounded-lg hover:shadow-md transition-custom">
+                            <h4 class="font-bold text-primary mb-2 flex items-center">
+                                <i class="fa-solid fa-heart mr-2"></i> 性格
+                            </h4>
+                            <p>外冷内热、完美主义</p>
+                        </div>
+                        <div class="bg-secondary/30 p-5 rounded-lg hover:shadow-md transition-custom">
+                            <h4 class="font-bold text-primary mb-2 flex items-center">
+                                <i class="fa-solid fa-users mr-2"></i> 社团
+                            </h4>
+                            <p>侍奉部成员</p>
+                        </div>
+                    </div>
+
+                    <a href="character.html" class="inline-flex items-center mt-4 text-primary font-medium hover:text-primary/80 transition-custom">
+                        了解更多关于雪乃的故事
+                        <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 经典语录 -->
+    <section class="py-20 bg-gradient-to-br from-primary/10 to-accent/10">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-bold text-neutral mb-4">经典语录</h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 语录卡片 1 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-custom transform hover:-translate-y-1">
+                    <div class="text-primary text-4xl mb-4">"</div>
+                    <p class="text-lg italic mb-6">
+                        努力是不会背叛自己的，虽然梦想会背叛。努力不一定能实现梦想，但是曾经努力过的事实却足以安慰自己。
+                    </p>
+                    <div class="flex items-center justify-between">
+                        <span class="font-medium">—— 雪之下雪乃</span>
+                        <a href="quotes.html" class="text-primary hover:text-primary/80 transition-custom">
+                            <i class="fa-solid fa-bookmark"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 语录卡片 2 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-custom transform hover:-translate-y-1">
+                    <div class="text-primary text-4xl mb-4">"</div>
+                    <p class="text-lg italic mb-6">
+                        不理解他人、也不被他人理解，即便如此，人们还是会凭借自我满足式的共鸣联结在一起。
+                    </p>
+                    <div class="flex items-center justify-between">
+                        <span class="font-medium">—— 雪之下雪乃</span>
+                        <a href="quotes.html" class="text-primary hover:text-primary/80 transition-custom">
+                            <i class="fa-solid fa-bookmark"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 语录卡片 3 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-custom transform hover:-translate-y-1">
+                    <div class="text-primary text-4xl mb-4">"</div>
+                    <p class="text-lg italic mb-6">
+                        人啊，不管是谁，都全都是以自我为中心的。
+                    </p>
+                    <div class="flex items-center justify-between">
+                        <span class="font-medium">—— 雪之下雪乃</span>
+                        <a href="quotes.html" class="text-primary hover:text-primary/80 transition-custom">
+                            <i class="fa-solid fa-bookmark"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="quotes.html" class="inline-block px-8 py-3 bg-primary hover:bg-primary/90 text-white font-medium rounded-full shadow-lg hover:shadow-xl transition-custom transform hover:-translate-y-1">
+                    查看更多经典语录
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 图片集预览 -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-bold text-neutral mb-4">精选图片</h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <!-- 图片项 1 -->
+                <div class="group relative overflow-hidden rounded-lg shadow-md cursor-pointer">
+                    <img src="images/日常雪乃.jpg" alt="雪之下雪乃" class="w-full h-80 object-cover transform group-hover:scale-110 transition-custom duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-custom flex items-end p-4">
+                        <div>
+                            <h4 class="text-white font-medium">日常雪乃</h4>
+                            <p class="text-white/80 text-sm">校园生活场景</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图片项 2 -->
+                <div class="group relative overflow-hidden rounded-lg shadow-md cursor-pointer">
+                    <img src="images/1.jpg" alt="雪之下雪乃" class="w-full h-80 object-cover transform group-hover:scale-110 transition-custom duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-custom flex items-end p-4">
+                        <div>
+                            <h4 class="text-white font-medium">优雅雪乃</h4>
+                            <p class="text-white/80 text-sm">正式场合造型</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图片项 3 -->
+                <div class="group relative overflow-hidden rounded-lg shadow-md cursor-pointer">
+                    <img src="images/思考.png" alt="雪之下雪乃" class="w-full h-80 object-cover transform group-hover:scale-110 transition-custom duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-custom flex items-end p-4">
+                        <div>
+                            <h4 class="text-white font-medium">思考雪乃</h4>
+                            <p class="text-white/80 text-sm">解决问题时刻</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图片项 4 -->
+                <div class="group relative overflow-hidden rounded-lg shadow-md cursor-pointer">
+                    <img src="images/微笑.jpg" alt="雪之下雪乃" class="w-full h-80 object-cover transform group-hover:scale-110 transition-custom duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-custom flex items-end p-4">
+                        <div>
+                            <h4 class="text-white font-medium">微笑雪乃</h4>
+                            <p class="text-white/80 text-sm">难得的温柔时刻</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="gallery.html" class="inline-block px-8 py-3 bg-white border-2 border-primary text-primary hover:bg-primary hover:text-white font-medium rounded-full shadow-lg hover:shadow-xl transition-custom transform hover:-translate-y-1">
+                    查看完整图片集
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 粉丝社区预览 -->
+    <section class="py-20 bg-neutral text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-bold mb-4">粉丝社区</h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 flex items-center">
+                        <i class="fa-solid fa-comments text-primary mr-3"></i> 热门讨论
+                    </h3>
+
+                    <div class="space-y-6">
+                        <!-- 讨论项 1 -->
+                        <div class="bg-white/10 backdrop-blur-sm p-6 rounded-lg hover:bg-white/15 transition-custom">
+                            <div class="flex items-center mb-4">
+                                <img src="https://picsum.photos/id/1005/100/100" alt="用户头像" class="w-12 h-12 rounded-full object-cover">
+                                <div class="ml-4">
+                                    <h4 class="font-medium">樱花树下的约定</h4>
+                                    <p class="text-white/70 text-sm">3小时前</p>
+                                </div>
+                            </div>
+                            <p class="text-white/90 mb-4">雪乃在文化祭上的表现太惊艳了！特别是她弹钢琴的那段，你们觉得那是她性格转变的开始吗？</p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-4">
+                                        <span class="flex items-center text-white/70">
+                                            <i class="fa-solid fa-thumbs-up mr-1"></i> 42
+                                        </span>
+                                    <span class="flex items-center text-white/70">
+                                            <i class="fa-solid fa-comment mr-1"></i> 18
+                                        </span>
+                                </div>
+                                <a href="community.html" class="text-primary hover:text-primary/80 transition-custom">查看详情</a>
+                            </div>
+                        </div>
+
+                        <!-- 讨论项 2 -->
+                        <div class="bg-white/10 backdrop-blur-sm p-6 rounded-lg hover:bg-white/15 transition-custom">
+                            <div class="flex items-center mb-4">
+                                <img src="https://picsum.photos/id/1006/100/100" alt="用户头像" class="w-12 h-12 rounded-full object-cover">
+                                <div class="ml-4">
+                                    <h4 class="font-medium">雪乃的成长历程</h4>
+                                    <p class="text-white/70 text-sm">昨天</p>
+                                </div>
+                            </div>
+                            <p class="text-white/90 mb-4">从第一季到第三季，雪乃的变化真的很大。大家觉得她哪一段成长最让你感动？我个人最喜欢她在图书馆向八幡敞开心扉的那一段...</p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-4">
+                                        <span class="flex items-center text-white/70">
+                                            <i class="fa-solid fa-thumbs-up mr-1"></i> 67
+                                        </span>
+                                    <span class="flex items-center text-white/70">
+                                            <i class="fa-solid fa-comment mr-1"></i> 32
+                                        </span>
+                                </div>
+                                <a href="community.html" class="text-primary hover:text-primary/80 transition-custom">查看详情</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 flex items-center">
+                        <i class="fa-solid fa-paint-brush text-primary mr-3"></i> 粉丝创作
+                    </h3>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <!-- 创作项 1 -->
+                        <div class="bg-white/10 backdrop-blur-sm p-4 rounded-lg hover:bg-white/15 transition-custom">
+                            <img src="images/冬日.jpg" alt="粉丝画作" class="w-full h-48 object-cover rounded-lg mb-3">
+                            <h4 class="font-medium mb-1">雪乃的冬日</h4>
+                            <p class="text-white/70 text-sm">by 水彩心</p>
+                        </div>
+
+                        <!-- 创作项 2 -->
+                        <div class="bg-white/10 backdrop-blur-sm p-4 rounded-lg hover:bg-white/15 transition-custom">
+                            <img src="images/微笑.jpg" alt="粉丝画作" class="w-full h-48 object-cover rounded-lg mb-3">
+                            <h4 class="font-medium mb-1">雪乃的微笑</h4>
+                            <p class="text-white/70 text-sm">by 光影记忆</p>
+                        </div>
+
+                        <!-- 创作项 3 -->
+                        <div class="bg-white/10 backdrop-blur-sm p-4 rounded-lg hover:bg-white/15 transition-custom">
+                            <img src="images/日常.jpg" alt="粉丝画作" class="w-full h-48 object-cover rounded-lg mb-3">
+                            <h4 class="font-medium mb-1">学生会的日常</h4>
+                            <p class="text-white/70 text-sm">by 画笔时光</p>
+                        </div>
+
+                        <!-- 创作项 4 -->
+                        <div class="bg-white/10 backdrop-blur-sm p-4 rounded-lg hover:bg-white/15 transition-custom">
+                            <img src="images/书籍.jpg" alt="粉丝画作" class="w-full h-48 object-cover rounded-lg mb-3">
+                            <h4 class="font-medium mb-1">雪乃与书籍</h4>
+                            <p class="text-white/70 text-sm">by 纸间精灵</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 text-center">
+                        <a href="community.html" class="inline-block px-6 py-2 bg-primary hover:bg-primary/90 text-white font-medium rounded-full transition-custom transform hover:-translate-y-1">
+                            加入讨论
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 订阅区域 -->
+    <section class="py-16 bg-primary/10">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-3xl font-bold text-neutral mb-4">订阅雪乃最新动态</h2>
+                <p class="text-lg text-neutral/80 mb-8">获取角色相关的最新资讯、壁纸和粉丝活动通知</p>
+
+                <form class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto">
+                    <input type="email" placeholder="输入你的邮箱地址" class="flex-1 px-4 py-3 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-custom">
+                    <button type="submit" class="px-6 py-3 bg-primary hover:bg-primary/90 text-white font-medium rounded-full shadow-lg hover:shadow-xl transition-custom transform hover:-translate-y-1">
+                        订阅
+                    </button>
+                </form>
+
+                <p class="text-sm text-neutral/60 mt-4">我们尊重您的隐私，不会向第三方分享您的信息</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- 页脚 -->
+<footer class="bg-neutral text-white py-12">
+    <div class="container mx-auto px-4">
+        <div class="grid md:grid-cols-4 gap-8">
+            <div>
+                <h3 class="text-xl font-bold mb-4">雪之下雪乃的世界</h3>
+                <p class="text-white/70 mb-4">
+                    致力于为粉丝提供最全面的雪之下雪乃相关内容，包括角色解析、精美图片、经典语录等。
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-white/70 hover:text-primary transition-custom">
+                        <i class="fa-brands fa-twitter"></i>
+                    </a>
+                    <a href="#" class="text-white/70 hover:text-primary transition-custom">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="#" class="text-white/70 hover:text-primary transition-custom">
+                        <i class="fa-brands fa-pinterest"></i>
+                    </a>
+                    <a href="#" class="text-white/70 hover:text-primary transition-custom">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-bold mb-4">快速链接</h3>
+                <ul class="space-y-2">
+                    <li><a href="#" class="text-white/70 hover:text-primary transition-custom">首页</a></li>
+                    <li><a href="character.html" class="text-white/70 hover:text-primary transition-custom">角色介绍</a></li>
+                    <li><a href="gallery.html" class="text-white/70 hover:text-primary transition-custom">图片集</a></li>
+                    <li><a href="quotes.html" class="text-white/70 hover:text-primary transition-custom">经典语录</a></li>
+                    <li><a href="community.html" class="text-white/70 hover:text-primary transition-custom">粉丝社区</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-bold mb-4">相关资源</h3>
+                <ul class="space-y-2">
+                    <li><a href="#" class="text-white/70 hover:text-primary transition-custom">我的青春恋爱物语果然有问题</a></li>
+                    <li><a href="#" class="text-white/70 hover:text-primary transition-custom">官方网站</a></li>
+                    <li><a href="#" class="text-white/70 hover:text-primary transition-custom">角色设定集</a></li>
+                    <li><a href="#" class="text-white/70 hover:text-primary transition-custom">原声音乐</a></li>
+                    <li><a href="#" class="text-white/70 hover:text-primary transition-custom">购买周边</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-bold mb-4">联系我们</h3>
+                <ul class="space-y-2">
+                    <li class="flex items-center">
+                        <i class="fa-solid fa-envelope text-primary mr-2"></i>
+                        <span class="text-white/70">contact@yukino-world.com</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fa-solid fa-map-marker text-primary mr-2"></i>
+                        <span class="text-white/70">山东科技大学</span>
+                    </li>
+                </ul>
+
+                <a href="#" class="inline-block mt-4 px-4 py-2 bg-primary/20 hover:bg-primary/30 text-white rounded-lg transition-custom">
+                    提交建议
+                </a>
+            </div>
+        </div>
+
+        <div class="border-t border-white/10 mt-10 pt-6 text-center text-white/50 text-sm">
+            <p>© 2025 雪之下雪乃的世界 版权所有</p>
+        </div>
+    </div>
+</footer>
+
+<!-- JavaScript -->
+<script>
+    // 导航栏滚动效果
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            navbar.classList.add('bg-white', 'shadow-md');
+            navbar.classList.remove('bg-transparent');
+        } else {
+            navbar.classList.remove('bg-white', 'shadow-md');
+            navbar.classList.add('bg-transparent');
+        }
+    });
+
+    // 移动端菜单切换
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuToggle.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+    });
+
+    // 轮播图功能
+    const carouselItems = document.querySelectorAll('.carousel-item');
+    let currentSlide = 0;
+
+    function showSlide(index) {
+        carouselItems.forEach(item => {
+            item.style.opacity = '0';
+        });
+        carouselItems[index].style.opacity = '1';
+    }
+
+    function nextSlide() {
+        currentSlide = (currentSlide + 1) % carouselItems.length;
+        showSlide(currentSlide);
+    }
+
+    // 初始显示第一张幻灯片
+    showSlide(0);
+
+    // 自动轮播
+    setInterval(nextSlide, 5000);
+
+    // 平滑滚动
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+
+                // 如果是移动端，点击后关闭菜单
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                }
+            }
+        });
+    });
+
+    // 添加动画类
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.animate-fade-in').forEach((el, index) => {
+            el.style.opacity = '1';
+            el.style.transform = 'translateY(0)';
+            el.style.transition = `opacity 0.8s ease ${0.1 * index}s, transform 0.8s ease ${0.1 * index}s`;
+        });
+    });
+</script>
+</body>
+</html>

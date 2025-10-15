@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>雪之下雪乃 | 经典语录</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4A6FA5', // 雪乃蓝
+                        secondary: '#D8E1E9', // 柔和白
+                        accent: '#A8DADC', // 点缀蓝
+                        neutral: '#2C3E50', // 深灰
+                        light: '#F8F9FA', // 浅灰
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            }
+            .bg-blur {
+                backdrop-filter: blur(8px);
+            }
+            .transition-custom {
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .quote-card {
+                @apply bg-white rounded-xl overflow-hidden shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+            }
+            .quote-text {
+                @apply text-neutral font-medium leading-relaxed;
+            }
+            .quote-author {
+                @apply text-primary font-semibold mt-4;
+            }
+            .quote-tag {
+                @apply px-3 py-1 bg-primary/10 text-primary text-sm rounded-full inline-block mt-3 mr-2;
+            }
+            .modal {
+                @apply fixed inset-0 z-50 flex items-center justify-center bg-black/80 opacity-0 pointer-events-none transition-opacity duration-300;
+            }
+            .modal.active {
+                @apply opacity-100 pointer-events-auto;
+            }
+            .modal-content {
+                @apply max-w-4xl w-full max-h-[90vh] bg-white rounded-xl overflow-hidden transform scale-95 transition-transform duration-300;
+            }
+            .modal.active .modal-content {
+                @apply scale-100;
+            }
+            .scrollbar-hidden::-webkit-scrollbar {
+                display: none;
+            }
+            .scrollbar-hidden {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            .gradient-text {
+                @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent;
+            }
+            .card-hover {
+                @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+            }
+            .tag-cloud .tag {
+                @apply inline-block px-3 py-1 rounded-full text-sm transition-all duration-300 cursor-pointer;
+            }
+            .tag-cloud .tag:hover {
+                @apply transform scale-110;
+            }
+            .fade-in {
+                animation: fadeIn 0.8s ease forwards;
+            }
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            .typing-animation::after {
+                content: '|';
+                animation: typing 1s infinite;
+            }
+            @keyframes typing {
+                0%, 100% { opacity: 1; }
+                50% { opacity: 0; }
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-light font-sans text-neutral">
+<!-- 导航栏 -->
+<header id="navbar" class="fixed w-full z-50 transition-all duration-300">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center bg-white/80 backdrop-blur-md rounded-b-lg shadow-md">
+        <a href="index.html" class="flex items-center space-x-2">
+            <img src="images/000.jpg" alt="雪之下雪乃" class="w-10 h-10 rounded-full object-cover">
+            <span class="text-xl font-bold text-primary">雪之下雪乃的世界</span>
+        </a>
+
+        <!-- 桌面导航 -->
+        <nav class="hidden md:flex items-center space-x-8">
+            <a href="index.html" class="font-medium text-neutral hover:text-primary transition-custom">首页</a>
+            <a href="character.html" class="font-medium text-neutral hover:text-primary transition-custom">角色介绍</a>
+            <a href="gallery.html" class="font-medium text-neutral hover:text-primary transition-custom">图片集</a>
+            <a href="#" class="font-medium text-primary hover:text-primary/80 transition-custom">经典语录</a>
+            <a href="community.html" class="font-medium text-neutral hover:text-primary transition-custom">粉丝社区</a>
+        </nav>
+
+        <!-- 移动端菜单按钮 -->
+        <button id="menu-toggle" class="md:hidden text-neutral focus:outline-none">
+            <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+    </div>
+
+    <!-- 移动端导航菜单 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-md shadow-lg absolute w-full rounded-b-lg">
+        <div class="container mx-auto px-4 py-3 flex flex-col space-y-4">
+            <a href="index.html" class="font-medium text-neutral py-2 border-b border-gray-100 hover:text-primary transition-custom">首页</a>
+            <a href="character.html" class="font-medium text-neutral py-2 border-b border-gray-100 hover:text-primary transition-custom">角色介绍</a>
+            <a href="gallery.html" class="font-medium text-neutral py-2 border-b border-gray-100 hover:text-primary transition-custom">图片集</a>
+            <a href="#" class="font-medium text-primary py-2 border-b border-gray-100">经典语录</a>
+            <a href="community.html" class="font-medium text-neutral py-2 hover:text-primary transition-custom">粉丝社区</a>
+        </div>
+    </div>
+</header>
+
+<!-- 主内容区 -->
+<main>
+    <!-- 页面头部 -->
+    <section class="relative h-72 flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="首页图.jpg" alt="雪之下雪乃" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-black/40"></div>
+        </div>
+
+        <div class="container mx-auto px-4 z-10 text-center">
+            <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold text-white text-shadow mb-4">
+                经典语录
+            </h1>
+            <p class="text-[clamp(1rem,2vw,1.2rem)] text-white text-shadow max-w-2xl mx-auto">
+                收集了雪之下雪乃在《我的青春恋爱物语果然有问题》中的经典台词，每一句都值得细细品味
+            </p>
+        </div>
+    </section>
+
+    <!-- 筛选栏 -->
+    <section class="py-8 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8">
+                <div class="mb-4 md:mb-0">
+                    <h2 class="text-2xl font-bold text-neutral">精选语录</h2>
+                    <p class="text-neutral/70">共 <span class="text-primary font-medium">128</span> 条语录</p>
+                </div>
+
+                <div class="w-full md:w-auto flex flex-col sm:flex-row gap-4">
+                    <div class="relative">
+                        <select class="appearance-none bg-light border border-gray-200 text-neutral rounded-lg py-2 pl-4 pr-10 leading-tight focus:outline-none focus:bg-white focus:border-primary transition-custom">
+                            <option>全部类别</option>
+                            <option>自我成长</option>
+                            <option>人际关系</option>
+                            <option>爱情观</option>
+                            <option>友情</option>
+                            <option>家庭</option>
+                            <option>人生哲理</option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-neutral">
+                            <i class="fa-solid fa-chevron-down text-xs"></i>
+                        </div>
+                    </div>
+
+                    <div class="relative">
+                        <select class="appearance-none bg-light border border-gray-200 text-neutral rounded-lg py-2 pl-4 pr-10 leading-tight focus:outline-none focus:bg-white focus:border-primary transition-custom">
+                            <option>最新添加</option>
+                            <option>最多点赞</option>
+                            <option>随机排序</option>
+                            <option>剧集顺序</option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-neutral">
+                            <i class="fa-solid fa-chevron-down text-xs"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 标签筛选 -->
+            <div class="tag-cloud flex flex-wrap gap-2 mb-8">
+                <span class="tag bg-primary text-white">全部</span>
+                <span class="tag bg-light text-neutral hover:bg-primary/10 transition-custom">自我成长</span>
+                <span class="tag bg-light text-neutral hover:bg-primary/10 transition-custom">人际关系</span>
+                <span class="tag bg-light text-neutral hover:bg-primary/10 transition-custom">爱情观</span>
+                <span class="tag bg-light text-neutral hover:bg-primary/10 transition-custom">友情</span>
+                <span class="tag bg-light text-neutral hover:bg-primary/10 transition-custom">家庭</span>
+                <span class="tag bg-light text-neutral hover:bg-primary/10 transition-custom">人生哲理</span>
+                <span class="tag bg-light text-neutral hover:bg-primary/10 transition-custom">第一季</span>
+                <span class="tag bg-light text-neutral hover:bg-primary/10 transition-custom">第二季</span>
+                <span class="tag bg-light text-neutral hover:bg-primary/10 transition-custom">第三季</span>
+                <span class="tag bg-light text-neutral hover:bg-primary/10 transition-custom">小说</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 语录展示区 -->
+    <section class="py-12 bg-light">
+        <div class="container mx-auto px-4">
+            <!-- 语录网格 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 语录卡片 1 -->
+                <div class="quote-card p-6 fade-in" style="animation-delay: 0.1s">
+                    <div class="flex items-center mb-4">
+                        <i class="fa-solid fa-quote-left text-3xl text-primary/20 mr-4"></i>
+                        <h3 class="text-xl font-bold text-neutral">自我成长</h3>
+                    </div>
+                    <p class="quote-text">
+                        "人们常常欺骗自己，是为了逃避内心的恐惧和痛苦。可是，真正的成长，是要直面这些不安，而不是选择逃避。"
+                    </p>
+                    <div class="flex justify-between items-center mt-6">
+                        <span class="quote-author">雪之下雪乃</span>
+                        <div class="flex items-center space-x-3">
+                            <button class="text-neutral hover:text-primary transition-custom">
+                                <i class="fa-regular fa-heart"></i>
+                                <span class="ml-1">145</span>
+                            </button>
+                            <button class="text-neutral hover:text-primary transition-custom">
+                                <i class="fa-regular fa-bookmark"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mt-4">
+                        <span class="quote-tag">自我成长</span>
+                        <span class="quote-tag">第一季</span>
+                    </div>
+                </div>
+
+                <!-- 语录卡片 2 -->
+                <div class="quote-card p-6 fade-in" style="animation-delay: 0.2s">
+                    <div class="flex items-center mb-4">
+                        <i class="fa-solid fa-quote-left text-3xl text-primary/20 mr-4"></i>
+                        <h3 class="text-xl font-bold text-neutral">人际关系</h3>
+                    </div>
+                    <p class="quote-text">
+                        "表面的和谐往往掩盖着更深的矛盾。真正的理解，不是迎合，而是即使存在分歧，也能互相尊重的距离。"
+                    </p>
+                    <div class="flex justify-between items-center mt-6">
+                        <span class="quote-author">雪之下雪乃</span>
+                        <div class="flex items-center space-x-3">
+                            <button class="text-neutral hover:text-primary transition-custom">
+                                <i class="fa-regular fa-heart"></i>
+                                <span class="ml-1">128</span>
+                            </button>
+                            <button class="text-neutral hover:text-primary transition-custom">
+                                <i class="fa-regular fa-bookmark"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mt-4">
+                        <span class="quote-tag">人际关系</span>
+                        <span class="quote-tag">第一季</span>
+                    </div>
+                </div>
+
+                <!-- 语录卡片 3 -->
+                <div class="quote-card p-6 fade-in" style="animation-delay: 0.3s">
+                    <div class="flex items-center mb-4">
+                        <i class="fa-solid fa-quote-left text-3xl text-primary/20 mr-4"></i>
+                        <h3 class="text-xl font-bold text-neutral">爱情观</h3>
+                    </div>
+                    <p class="quote-text">
+                        "爱情不是单方面的付出，也不是一味的索取。真正的爱情，是两个不完美的人，愿意一起努力变得更好的决心。"
+                    </p>
+                    <div class="flex justify-between items-center mt-6">
+                        <span class="quote-author">雪之下雪乃</span>
+                        <div class="flex items-center space-x-3">
+                            <button class="text-neutral hover:text-primary transition-custom">
+                                <i class="fa-regular fa-heart"></i>
+                                <span class="ml-1">176</span>
+                            </button>
+                            <button class="text-neutral hover:text-primary transition-custom">
+                                <i class="fa-regular fa-bookmark"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mt-4">
+                        <span class="quote-tag">爱情观</span>
+                        <span class="quote-tag">第二季</span>
+                    </div>
+                </div>
+
+                <!-- 语录卡片 4 -->
+                <div class="quote-card p-6 fade-in" style="animation-delay: 0.4s">
+                    <div class="flex items-center mb-4">
+                        <i class="fa-solid fa-quote-left text-3xl text-primary/20 mr-4"></i>
+                        <h3 class="text-xl font-bold text-neutral">友情</h3>
+                    </div>
+                    <p class="quote-text">
+                        "真正的朋友，不是永远不会争吵的人，而是即使争吵后，也能理解彼此的真心，依然愿意并肩前行的人。"
+                    </p>
+                    <div class="flex justify-between items-center mt-6">
+                        <span class="quote-author">雪之下雪乃</span>
+                        <div class="flex items-center space-x-3">
+                            <button class="text-neutral hover:text-primary transition-custom">
+                                <i class="fa-regular fa-heart"></i>
+                                <span class="ml-1">152</span>
+                            </button>
+                            <button class="text-neutral hover:text-primary transition-custom">
+                                <i class="fa-regular fa-bookmark"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mt-4">
+                        <span class="quote-tag">友情</span>
+                        <span class="quote-tag">第一季</span>
+                    </div>
+                </div>
+
+                <!-- 语录卡片 5 -->
+                <div class="quote-card p-6 fade-in" style="animation-delay: 0.5s">
+                    <div class="flex items-center mb-4">
+                        <i class="fa-solid fa-quote-left text-3xl text-primary/20 mr-4"></i>
+                        <h3 class="text-xl font-bold text-neutral">家庭</h3>
+                    </div>
+                    <p class="quote-text">
+                        "家庭不一定是完美的，但那是我们最初的起点。即使有矛盾和伤害，也依然是无法替代的存在。"
+                    </p>
+                    <div class="flex justify-between items-center mt-6">
+                        <span class="quote-author">雪之下雪乃</span>
+                        <div class="flex items-center space-x-3">
+                            <button class="text-neutral hover:text-primary transition-custom">
+                                <i class="fa-regular fa-heart"></i>
+                                <span class="ml-1">137</span>
+                            </button>
+                            <button class="text-neutral hover:text-primary transition-custom">
+                                <i class="fa-regular fa-bookmark"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mt-4">
+                        <span class="quote-tag">家庭</span>
+                        <span class="quote-tag">第二季</span>
+                    </div>
+                </div>
+
+                <!-- 语录卡片 6 -->
+                <div class="quote-card p-6 fade-in" style="animation-delay: 0.6s">
+                    <div class="flex items-center mb-4">
+                        <i class="fa-solid fa-quote-left text-3xl text-primary/20 mr-4"></i>
+                        <h3 class="text-xl font-bold text-neutral">人生哲理</h3>
+                    </div>
+                    <p class="quote-text">
+                        "人生不是一条直线，而是由无数个选择和转折组成的迷宫。重要的不是终点，而是在这个过程中，我们成为了怎样的人。"
+                    </p>
+                    <div class="flex justify-between items-center mt-6">
+                        <span class="quote-author">雪之下雪乃</span>
+                        <div class="flex items-center space-x-3">
+                            <button class="text-neutral hover:text-primary transition-custom">
+                                <i class="fa-regular fa-heart"></i>
+                                <span class="ml-1">194</span>
+                            </button>
+                            <button class="text-neutral hover:text-primary transition-custom">
+                                <i class="fa-regular fa-bookmark"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mt-4">
+                        <span class="quote-tag">人生哲理</span>
+                        <span class="quote-tag">第三季</span>
+                    </div>
+                </div>
+
+                <!-- 语录卡片 7 -->
+                <div class="quote-card p-6 fade-in" style="animation-delay: 0.7s">
+                    <div class="flex items-center mb-4">
+                        <i class="fa-solid fa-quote-left text-3xl text-primary/20 mr-4"></i>
+                        <h3 class="text-xl font-bold text-neutral">自我认知</h3>
+                    </div>
+                    <p class="quote-text">
+                        "人们总是容易看到别人的缺点，却很难正视自己的不足。真正的成熟，是学会自我反省，而不是一味指责他人。"
+                    </p>
+                    <div class="flex justify-between items-center mt-6">
+                        <span class="quote-author">雪之下雪乃</span>
+                        <div class="flex items-center space-x-3">
+                            <button class="text-neutral hover:text-primary transition-custom">
+                                <i class="fa-regular fa-heart"></i>
+                                <span class="ml-1">163</span>
+                            </button>
+                            <button class="text-neutral hover:text-primary transition-custom">
+                                <i class="fa-regular fa-bookmark"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mt-4">
+                        <span class="quote-tag">自我认知</span>
+                        <span class="quote-tag">第一季</span>
+                    </div>
+                </div>
+
+                <!-- 语录卡片 8 -->
+                <div class="quote-card p-6 fade-in" style="animation-delay: 0.8s">
+                    <div class="flex items-center mb-4">
+                        <i class="fa-solid fa-quote-left text-3xl text-primary/20 mr-4"></i>
+                        <h3 class="text-xl font-bold text-neutral">成长</h3>
+                    </div>
+                    <p class="quote-text">
+                        "成长往往伴随着痛苦，就像破茧成蝶的过程。但正是这些痛苦，让我们变得更加坚强，更加真实。"
+                    </p>
+                    <div class="flex justify-between items-center mt-6">
+                        <span class="quote-author">雪之下雪乃</span>
+                        <div class="flex items-center space-x-3">
+                            <button class="text-neutral hover:text-primary transition-custom">
+                                <i class="fa-regular fa-heart"></i>
+                                <span class="ml-1">189</span>
+                            </button>
+                            <button class="text-neutral hover:text-primary transition-custom">
+                                <i class="fa-regular fa-bookmark"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mt-4">
+                        <span class="quote-tag">成长</span>
+                        <span class="quote-tag">第二季</span>
+                    </div>
+                </div>
+
+                <!-- 语录卡片 9 -->
+                <div class="quote-card p-6 fade-in" style="animation-delay: 0.9s">
+                    <div class="flex items-center mb-4">
+                        <i class="fa-solid fa-quote-left text-3xl text-primary/20 mr-4"></i>
+                        <h3 class="text-xl font-bold text-neutral">孤独</h3>
+                    </div>
+                    <p class="quote-text">
+                        "孤独并不可怕，可怕的是害怕孤独而做出的妥协。有时候，一个人的时光，反而能让我们更清楚地听到自己内心的声音。"
+                    </p>
+                    <div class="flex justify-between items-center mt-6">
+                        <span class="quote-author">雪之下雪乃</span>
+                        <div class="flex items-center space-x-3">
+                            <button class="text-neutral hover:text-primary transition-custom">
+                                <i class="fa-regular fa-heart"></i>
+                                <span class="ml-1">201</span>
+                            </button>
+                            <button class="text-neutral hover:text-primary transition-custom">
+                                <i class="fa-regular fa-bookmark"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mt-4">
+                        <span class="quote-tag">孤独</span>
+                        <span class="quote-tag">第三季</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 加载更多按钮 -->
+            <div class="mt-12 text-center">
+                <button class="px-8 py-3 bg-primary text-white font-medium rounded-full hover:bg-primary/90 transition-custom transform hover:-translate-y-1 shadow-lg">
+                    加载更多语录
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 名言墙 -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">雪之下雪乃名言墙</h2>
+
+            <div class="relative h-96 overflow-hidden rounded-2xl">
+                <div class="absolute inset-0 bg-primary/10 flex items-center justify-center">
+                    <div class="text-center max-w-3xl mx-auto">
+                        <i class="fa-solid fa-quote-left text-5xl text-primary/20 mb-6 block"></i>
+                        <p id="featured-quote" class="text-2xl md:text-3xl font-medium text-neutral mb-6 leading-relaxed">
+                            "人总是在别人的故事里，才能更好地理解自己的人生。"
+                        </p>
+                        <p class="text-primary font-semibold text-lg">雪之下雪乃</p>
+                    </div>
+                </div>
+
+                <!-- 名言轮播指示器 -->
+                <div class="absolute bottom-6 left-0 right-0 flex justify-center space-x-2">
+                    <button class="w-3 h-3 rounded-full bg-primary opacity-100"></button>
+                    <button class="w-3 h-3 rounded-full bg-primary opacity-30"></button>
+                    <button class="w-3 h-3 rounded-full bg-primary opacity-30"></button>
+                    <button class="w-3 h-3 rounded-full bg-primary opacity-30"></button>
+                    <button class="w-3 h-3 rounded-full bg-primary opacity-30"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 语录分享 -->
+    <section class="py-12 bg-light">
+        <div class="container mx-auto px-4">
+            <div class="bg-white rounded-2xl shadow-lg p-8 md:p-12">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-1/2 mb-8 md:mb-0 md:pr-8">
+                        <h2 class="text-2xl font-bold text-neutral mb-4">分享你喜爱的雪乃语录</h2>
+                        <p class="text-neutral/70 mb-6">
+                            你最喜欢雪之下雪乃的哪一句台词？在这里分享给其他粉丝，一起探讨这些经典台词背后的深意。
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                            <button class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-custom flex items-center">
+                                <i class="fa-brands fa-twitter mr-2"></i> 分享到 Twitter
+                            </button>
+                            <button class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-custom flex items-center">
+                                <i class="fa-brands fa-instagram mr-2"></i> 分享到 Instagram
+                            </button>
+                            <button class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-custom flex items-center">
+                                <i class="fa-brands fa-pinterest mr-2"></i> 分享到 Pinterest
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="md:w-1/2 md:border-l md:pl-8">
+                        <h3 class="text-xl font-bold text-neutral mb-4">添加新语录</h3>
+                        <form class="space-y-4">
+                            <div>
+                                <label for="quote-text" class="block text-sm font-medium text-neutral mb-1">语录内容</label>
+                                <textarea id="quote-text" rows="4" class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-custom" placeholder="输入雪之下雪乃的台词..."></textarea>
+                            </div>
+                            <div>
+                                <label for="quote-category" class="block text-sm font-medium text-neutral mb-1">语录类别</label>
+                                <select id="quote-category" class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-custom">
+                                    <option value="">选择类别</option>
+                                    <option value="self-growth">自我成长</option>
+                                    <option value="relationship">人际关系</option>
+                                    <option value="love">爱情观</option>
+                                    <option value="friendship">友情</option>
+                                    <option value="family">家庭</option>
+                                    <option value="philosophy">人生哲理</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="quote-source" class="block text-sm font-medium text-neutral mb-1">来源（可选）</label>
+                                <input type="text" id="quote-source" class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-custom" placeholder="例如：第一季第3集">
+                            </div>
+                            <button type="submit" class="w-full py-3 bg-primary text-white font-medium rounded-lg hover:bg-primary/90 transition-custom">
+                                提交语录
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 相关导航 -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <a href="gallery.html" class="flex items-center text-primary font-medium hover:text-primary/80 transition-custom mb-4 md:mb-0">
+                    <i class="fa-solid fa-arrow-left mr-2"></i>
+                    返回图片集
+                </a>
+
+                <a href="community.html" class="flex items-center text-primary font-medium hover:text-primary/80 transition-custom">
+                    进入粉丝社区
+                    <i class="fa-solid fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- 页脚 -->
+<footer class="bg-neutral text-white py-12">
+    <div class="container mx-auto px-4">
+        <div class="grid md:grid-cols-4 gap-8">
+            <div>
+                <h3 class="text-xl font-bold mb-4">雪之下雪乃的世界</h3>
+                <p class="text-white/70 mb-4">
+                    致力于为粉丝提供最全面的雪之下雪乃相关内容，包括角色解析、精美图片、经典语录等。
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-white/70 hover:text-primary transition-custom">
+                        <i class="fa-brands fa-twitter"></i>
+                    </a>
+                    <a href="#" class="text-white/70 hover:text-primary transition-custom">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="#" class="text-white/70 hover:text-primary transition-custom">
+                        <i class="fa-brands fa-pinterest"></i>
+                    </a>
+                    <a href="#" class="text-white/70 hover:text-primary transition-custom">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-bold mb-4">快速链接</h3>
+                <ul class="space-y-2">
+                    <li><a href="index.html" class="text-white/70 hover:text-primary transition-custom">首页</a></li>
+                    <li><a href="character.html" class="text-white/70 hover:text-primary transition-custom">角色介绍</a></li>
+                    <li><a href="gallery.html" class="text-white/70 hover:text-primary transition-custom">图片集</a></li>
+                    <li><a href="#" class="text-white/70 hover:text-primary transition-custom">经典语录</a></li>
+                    <li><a href="community.html" class="text-white/70 hover:text-primary transition-custom">粉丝社区</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-bold mb-4">相关资源</h3>
+                <ul class="space-y-2">
+                    <li><a href="#" class="text-white/70 hover:text-primary transition-custom">我的青春恋爱物语果然有问题</a></li>
+                    <li><a href="#" class="text-white/70 hover:text-primary transition-custom">官方网站</a></li>
+                    <li><a href="#" class="text-white/70 hover:text-primary transition-custom">角色设定集</a></li>
+                    <li><a href="#" class="text-white/70 hover:text-primary transition-custom">原声音乐</a></li>
+                    <li><a href="#" class="text-white/70 hover:text-primary transition-custom">购买周边</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-bold mb-4">联系我们</h3>
+                <ul class="space-y-2">
+                    <li class="flex items-center">
+                        <i class="fa-solid fa-envelope text-primary mr-2"></i>
+                        <span class="text-white/70">contact@yukino-world.com</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fa-solid fa-map-marker text-primary mr-2"></i>
+                        <span class="text-white/70">东京都港区赤坂9-7-1</span>
+                    </li>
+                </ul>
+
+                <a href="#" class="inline-block mt-4 px-4 py-2 bg-primary/20 hover:bg-primary/30 text-white rounded-lg transition-custom">
+                    提交建议
+                </a>
+            </div>
+        </div>
+
+        <div class="border-t border-white/10 mt-10 pt-6 text-center text-white/50 text-sm">
+            <p>© 2025 雪之下雪乃的世界 版权所有</p>
+        </div>
+    </div>
+</footer>
+
+<!-- JavaScript -->
+<script>
+    // 导航栏滚动效果
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            navbar.classList.add('bg-white', 'shadow-md');
+            navbar.classList.remove('bg-transparent');
+        } else {
+            navbar.classList.remove('bg-white', 'shadow-md');
+            navbar.classList.add('bg-transparent');
+        }
+    });
+
+    // 移动端菜单切换
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuToggle.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+    });
+
+    // 平滑滚动
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+
+                // 如果是移动端，点击后关闭菜单
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                }
+            }
+        });
+    });
+
+    // 语录卡片淡入效果
+    const fadeInElements = document.querySelectorAll('.fade-in');
+
+    const fadeInObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+                fadeInObserver.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.1
+    });
+
+    fadeInElements.forEach(element => {
+        fadeInObserver.observe(element);
+    });
+
+    // 名言轮播
+    const quotes = [
+        "人总是在别人的故事里，才能更好地理解自己的人生。",
+        "真正的强者，不是没有眼泪的人，而是含着眼泪依然奔跑的人。",
+        "有时候，孤独比虚伪的热闹更让人安心。",
+        "成长就是逐渐打破自己的幻想，接受现实的过程。",
+        "不要为了迎合别人而改变自己，真正重要的是，你能否接受真实的自己。"
+    ];
+
+    let currentQuoteIndex = 0;
+    const featuredQuote = document.getElementById('featured-quote');
+
+    function changeQuote() {
+        currentQuoteIndex = (currentQuoteIndex + 1) % quotes.length;
+        featuredQuote.classList.add('typing-animation');
+
+        setTimeout(() => {
+            featuredQuote.textContent = quotes[currentQuoteIndex];
+            featuredQuote.classList.remove('typing-animation');
+        }, 500);
+    }
+
+    // 每8秒切换一次名言
+    setInterval(changeQuote, 8000);
+
+    // 点赞功能
+    document.querySelectorAll('.fa-heart').forEach(heart => {
+        heart.addEventListener('click', function() {
+            this.classList.toggle('fa-regular');
+            this.classList.toggle('fa-solid');
+            this.classList.toggle('text-primary');
+
+            // 更新点赞数
+            const countElement = this.nextElementSibling;
+            if (this.classList.contains('fa-solid')) {
+                countElement.textContent = parseInt(countElement.textContent) + 1;
+            } else {
+                countElement.textContent = parseInt(countElement.textContent) - 1;
+            }
+        });
+    });
+
+    // 收藏功能
+    document.querySelectorAll('.fa-bookmark').forEach(bookmark => {
+        bookmark.addEventListener('click', function() {
+            this.classList.toggle('fa-regular');
+            this.classList.toggle('fa-solid');
+            this.classList.toggle('text-primary');
+        });
+    });
+
+    // 标签点击效果
+    document.querySelectorAll('.tag').forEach(tag => {
+        tag.addEventListener('click', function() {
+            document.querySelectorAll('.tag').forEach(t => {
+                t.classList.remove('bg-primary', 'text-white');
+                t.classList.add('bg-light', 'text-neutral', 'hover:bg-primary/10');
+            });
+
+            this.classList.remove('bg-light', 'text-neutral', 'hover:bg-primary/10');
+            this.classList.add('bg-primary', 'text-white');
+        });
+    });
+
+    // 表单提交
+    document.querySelector('form').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const quoteText = document.getElementById('quote-text').value;
+        const quoteCategory = document.getElementById('quote-category').value;
+        const quoteSource = document.getElementById('quote-source').value;
+
+        if (!quoteText) {
+            alert('请输入语录内容');
+            return;
+        }
+
+        if (!quoteCategory) {
+            alert('请选择语录类别');
+            return;
+        }
+
+        // 这里可以添加实际的提交逻辑
+        alert('语录提交成功！感谢您的贡献。');
+        this.reset();
+    });
+
+    // 加载更多语录
+    const loadMoreBtn = document.querySelector('.mt-12 button');
+
+    loadMoreBtn.addEventListener('click', function() {
+        loadMoreBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> 加载中...';
+
+        // 模拟加载延迟
+        setTimeout(() => {
+            // 这里可以添加实际的加载更多语录逻辑
+            loadMoreBtn.innerHTML = '加载更多语录';
+        }, 1500);
+    });
+</script>
+</body>
+</html>
